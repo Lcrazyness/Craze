@@ -1,6 +1,7 @@
 (() => {
   "use strict";
-  const games = Array.isArray(window.CRAZE_GAMES) ? window.CRAZE_GAMES : [];
+
+  let games = [];
   const grid = document.getElementById("gameGrid");
   const emptyState = document.getElementById("emptyState");
   const searchInput = document.getElementById("searchInput");
@@ -8,6 +9,7 @@
   const detailsModal = document.getElementById("detailsModal");
   const playerModal = document.getElementById("playerModal");
   const gameFrame = document.getElementById("gameFrame");
+  const fullscreenButton = document.getElementById("fullscreenGame");
   let currentView = "discover";
   let currentFilter = "all";
   let selectedGame = null;
@@ -73,6 +75,20 @@
     });
   }
 
+  async function loadCatalog() {
+    try {
+      const response = await fetch("data/games.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Catalog request failed (" + response.status + ").");
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("The game catalog must be a JSON array.");
+      games = data;
+      render();
+    } catch (error) {
+      grid.innerHTML = '<div class="catalog-error">The library could not be loaded. Please refresh the page.</div>';
+      console.error("CrazE Launcher catalog:", error);
+    }
+  }
+
   function setView(view) {
     if (!sectionCopy[view]) return;
     currentView = view;
@@ -82,7 +98,7 @@
     document.getElementById("sectionEyebrow").textContent = copy[2];
     document.getElementById("sectionSubtitle").textContent = copy[3];
     heroSection.classList.toggle("hidden", view !== "discover");
-    document.querySelectorAll(".nav-item").forEach(button => {
+    document.querySelectorAll(".nav-item[data-view]").forEach(button => {
       button.classList.toggle("active", button.dataset.view === view);
     });
     render();
@@ -149,12 +165,34 @@
     }
   }
 
+  async function enterFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (gameFrame.requestFullscreen) {
+        await gameFrame.requestFullscreen();
+      } else if (gameFrame.webkitRequestFullscreen) {
+        gameFrame.webkitRequestFullscreen();
+      } else {
+        alert("Fullscreen is not supported by this browser.");
+      }
+    } catch (error) {
+      console.error("Fullscreen request failed:", error);
+      alert("The browser could not enter fullscreen. Try opening the game in a new tab.");
+    }
+  }
+
   function closePlayer() {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
     playerModal.classList.add("hidden");
     gameFrame.src = "about:blank";
   }
 
-  document.querySelectorAll(".nav-item").forEach(button => {
+  document.querySelectorAll(".nav-item[data-view]").forEach(button => {
     button.addEventListener("click", () => setView(button.dataset.view));
   });
   document.querySelectorAll(".filter-tab").forEach(button => {
@@ -168,6 +206,7 @@
   document.getElementById("closeDetails").addEventListener("click", closeDetails);
   document.getElementById("modalPlay").addEventListener("click", startSelectedGame);
   document.getElementById("closePlayer").addEventListener("click", closePlayer);
+  fullscreenButton.addEventListener("click", enterFullscreen);
   document.getElementById("clearSearch").addEventListener("click", () => {
     searchInput.value = "";
     render();
@@ -183,12 +222,12 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeDetails();
-      closePlayer();
+      if (!document.fullscreenElement) closePlayer();
     }
     if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
       event.preventDefault();
       searchInput.focus();
     }
   });
-  render();
+  loadCatalog();
 })();

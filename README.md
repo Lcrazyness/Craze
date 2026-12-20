@@ -4,68 +4,49 @@ A personal, browser-based library for selected games and projects created by Cra
 
 **Live site:** https://lcrazyness.github.io/Craze/
 
-## What this repository contains
+## Repository structure
 
 ```text
 Craze/
-├── .github/
-│   └── workflows/
-│       └── pages.yml       # Deploys the static site to GitHub Pages
+├── .github/workflows/pages.yml  # Publishes the static site to GitHub Pages
 ├── assets/
+│   ├── covers/                  # Uploaded game/project thumbnails
 │   ├── css/
-│   │   └── styles.css      # Launcher design and responsive layout
+│   │   ├── styles.css           # Main launcher design
+│   │   ├── player.css           # Embedded player and fullscreen control
+│   │   └── studio.css           # Creator Studio design
 │   ├── js/
-│   │   ├── app.js          # Search, filters, cards, details, and player
-│   │   └── catalog.js      # The games and projects shown in the launcher
+│   │   ├── app.js               # Library, search, cards, and game player
+│   │   └── studio.js            # GitHub-backed library editor
 │   └── favicon.svg
+├── data/
+│   └── games.json               # Public launcher catalog
 ├── index.html
-└── README.md
+└── studio.html                  # Add/edit/remove games and projects
 ```
 
-## Add a game or project
+## Add games using CrazE Studio
 
-1. Open `assets/js/catalog.js`.
-2. Copy one existing object in `window.CRAZE_GAMES`.
-3. Change its `id`, `title`, `type`, `description`, URLs, art, and tags.
-4. Commit the change. The launcher updates when GitHub Pages deploys.
+Open **https://lcrazyness.github.io/Craze/studio.html**.
 
-Example:
+1. Create a GitHub fine-grained personal access token.
+2. Under repository access, choose **Only select repositories** and select **Lcrazyness/Craze**.
+3. Under repository permissions, set **Contents** to **Read and write**. Leave other permissions off.
+4. Paste the token into CrazE Studio and connect.
+5. Fill in the title, description, category, links, and optional cover image. Publish.
 
-```js
-{
-  id: "my-new-game",
-  title: "My New Game",
-  type: "game",
-  status: "Playable",
-  description: "A short description of the game.",
-  playUrl: "https://yourname.github.io/my-new-game/",
-  embedUrl: "https://yourname.github.io/my-new-game/",
-  repoUrl: "https://github.com/yourname/my-new-game",
-  cover: "assets/covers/my-new-game.png",
-  art: "linear-gradient(135deg,#315b85,#1c233c)",
-  artTitle: "MY NEW GAME",
-  artSubtitle: "BROWSER GAME",
-  tags: ["Action", "Browser game"],
-  featured: false
-}
-```
+Studio uploads the cover to `assets/covers/` and updates `data/games.json` through GitHub's API. You do not have to edit code or upload images by hand. The token stays in the page's memory only; it is not saved in localStorage or committed to the repository. Disconnect or close the page to clear it. Do not paste the token on a shared or untrusted computer.
 
-### Playing without a backend server
+**Important:** Publishing through Studio still creates commits in this GitHub repository. That is how the public launcher gets a shared, permanent catalog without a separate server or database.
 
-CrazE Launcher is a static website. It does not need Node.js, an API server, or a database. Browser games can be hosted as static sites (for example, with GitHub Pages) and linked from the catalog.
+## Game links and iframe support
 
-- `playUrl`: the public browser version. Use this when the game should open in a new tab.
-- `embedUrl`: optional. Set this to a URL only when that website allows iframe embedding. Leave it `null` to open the game externally instead.
-- `repoUrl`: the GitHub source repository.
-- `cover`: optional cover image path inside this repository.
+- `playUrl` is the public browser version. If there is no `embedUrl`, the launcher opens the game in a new tab.
+- `embedUrl` is optional. Set it only if the target website allows iframe embedding.
+- The embedded player has its own fullscreen button. The browser can still block fullscreen requests in some environments, and some sites block iframe embedding entirely.
+- `repoUrl` links to the source repository.
+- A project can be listed without a playable URL while it is still in development.
 
-Some sites block iframe embedding through their security headers. For those games, the launcher opens the game's own website in a new tab. Desktop-only games and projects without a browser build can still appear in the library with just a `repoUrl`.
+## Hosting
 
-## Publish with GitHub Pages
-
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. The workflow in `.github/workflows/pages.yml` deploys the site after pushes to `main`.
-4. Open the Pages URL shown in Settings → Pages.
-
-No separate hosting server is needed for the launcher or for static browser games.
+The launcher is a static website hosted by GitHub Pages. The workflow in `.github/workflows/pages.yml` deploys after changes to `main`. There is no Node.js server, API server, or database to maintain.
