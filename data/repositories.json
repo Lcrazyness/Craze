@@ -1,0 +1,110 @@
+[
+  {
+    "name": "extremee-tiles",
+    "full_name": "Lcrazyness/extremee-tiles",
+    "description": "magic tiles recreation",
+    "html_url": "https://github.com/Lcrazyness/extremee-tiles",
+    "homepage": null,
+    "language": "HTML",
+    "updated_at": "2026-04-04T21:12:11Z"
+  },
+  {
+    "name": "WebBlox",
+    "full_name": "Lcrazyness/WebBlox",
+    "description": "This attempts to port roblox into the web, (html code and hopefully works on your browser)",
+    "html_url": "https://github.com/Lcrazyness/WebBlox",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-09-08T02:09:00Z"
+  },
+  {
+    "name": "WebBlox-Backend",
+    "full_name": "Lcrazyness/WebBlox-Backend",
+    "description": null,
+    "html_url": "https://github.com/Lcrazyness/WebBlox-Backend",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-08-29T16:23:58Z"
+  },
+  {
+    "name": "Crazelearning",
+    "full_name": "Lcrazyness/Crazelearning",
+    "description": "this is a learning website",
+    "html_url": "https://github.com/Lcrazyness/Crazelearning",
+    "homepage": null,
+    "language": null,
+    "updated_at": "2026-09-04T02:36:35Z"
+  },
+  {
+    "name": "CrazeOPS",
+    "full_name": "Lcrazyness/CrazeOPS",
+    "description": "action type fps game.",
+    "html_url": "https://github.com/Lcrazyness/CrazeOPS",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-09-05T02:40:56Z"
+  },
+  {
+    "name": "06-Tiles",
+    "full_name": "Lcrazyness/06-Tiles",
+    "description": "magic tiles recreation, we souly do this for fun, and not to endose the creators of Magic tiles 3. this is souly for ",
+    "html_url": "https://github.com/Lcrazyness/06-Tiles",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-10-25T03:15:29Z"
+  },
+  {
+    "name": "06-Tiles-Backend",
+    "full_name": "Lcrazyness/06-Tiles-Backend",
+    "description": "backend of the 06 game. this allows the online mode to work.",
+    "html_url": "https://github.com/Lcrazyness/06-Tiles-Backend",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-10-28T01:09:59Z"
+  },
+  {
+    "name": "magic-tiles-3-playable",
+    "full_name": "Lcrazyness/magic-tiles-3-playable",
+    "description": null,
+    "html_url": "https://github.com/Lcrazyness/magic-tiles-3-playable",
+    "homepage": null,
+    "language": "HTML",
+    "updated_at": "2026-10-03T01:52:11Z"
+  },
+  {
+    "name": "WebDash",
+    "full_name": "Lcrazyness/WebDash",
+    "description": "WebDashers And Geometry dash.",
+    "html_url": "https://github.com/Lcrazyness/WebDash",
+    "homepage": "https://web-dashers.github.io/",
+    "language": "JavaScript",
+    "updated_at": "2026-09-27T04:12:38Z"
+  },
+  {
+    "name": "BattleCats",
+    "full_name": "Lcrazyness/BattleCats",
+    "description": "Battle cats remake",
+    "html_url": "https://github.com/Lcrazyness/BattleCats",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-11-12T05:53:21Z"
+  },
+  {
+    "name": "jupiter-2011",
+    "full_name": "Lcrazyness/jupiter-2011",
+    "description": "A GTA-inspired open-world game based on the fictional Jupiter Incident 2011 meme.",
+    "html_url": "https://github.com/Lcrazyness/jupiter-2011",
+    "homepage": null,
+    "language": "JavaScript",
+    "updated_at": "2026-12-04T06:01:02Z"
+  },
+  {
+    "name": "Craze",
+    "full_name": "Lcrazyness/Craze",
+    "description": "A Launcher that is able to launch games on the browser.",
+    "html_url": "https://github.com/Lcrazyness/Craze",
+    "homepage": "https://lcrazyness.github.io/Craze/",
+    "language": "JavaScript",
+    "updated_at": "2026-12-20T23:21:48Z"
+  }
+]

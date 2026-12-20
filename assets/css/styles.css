@@ -18,3 +18,17 @@
 @media(max-width:1050px){:root{--sidebar-width:205px}.content-wrap{padding-right:3%;padding-left:3%}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{right:1%;width:34%}}
 @media(max-width:700px){:root{--sidebar-width:0px}.sidebar{position:sticky;inset:0 0 auto;width:100%;height:auto;padding:11px 13px 9px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 2px 10px}.brand-mark{width:29px;height:29px;border-radius:9px;font-size:17px}.brand-name{font-size:13px}.brand-name span{display:inline;margin-left:5px;font-size:9px}.sidebar-label,.sidebar-bottom{display:none}.side-nav{display:flex;gap:4px;overflow-x:auto}.nav-item{justify-content:center;gap:6px;width:auto;flex:1;padding:8px 7px;font-size:10px;white-space:nowrap}.nav-icon{font-size:16px}.main-content{margin-left:0}.topbar{position:relative;height:55px;padding:0 15px}.breadcrumb{font-size:10px}.search-box{width:min(220px,48vw);height:33px}.search-box kbd,.icon-button{display:none}.content-wrap{padding:17px 14px 22px}.hero{min-height:250px;padding:27px 22px 45px}.hero h1{font-size:39px;letter-spacing:-2.8px}.hero-description{max-width:245px;font-size:11px;line-height:1.6}.hero-art{right:-18%;width:54%;opacity:.55}.hero-emblem{width:105px;height:105px;border-radius:30px;font-size:55px}.hero-emblem span{right:18px;bottom:17px;font-size:19px}.orbit{width:190px;height:80px}.orbit-two{width:220px;height:100px}.hero-footer{right:13px;left:13px;font-size:6px;letter-spacing:.8px}.section-heading{margin-top:27px}.section-heading h2{font-size:19px}.section-subtitle{font-size:10px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-art{min-height:115px;padding:11px}.card-art-title{font-size:17px}.card-body{padding:10px}.card-title{font-size:12px}.card-description{font-size:9px;min-height:43px}.filter-tab{padding:7px 10px}.site-footer{flex-direction:column}.details-modal{display:block;max-height:90vh;overflow-y:auto}.modal-cover{min-height:180px}.modal-cover-title{font-size:26px}.modal-content{padding:23px 20px 25px}.player-backdrop{padding:7px}.player-window{height:94vh}.player-toolbar{min-height:47px;padding:0 8px}.player-toolbar strong{display:none}}
 @media(max-width:390px){.game-grid{grid-template-columns:1fr}.card-art{min-height:150px}.card-description{min-height:auto}.hero-actions{gap:7px}.primary-button,.secondary-button{min-height:36px;padding:0 11px;font-size:10px}}
+
+.loading-card{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:170px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:#19191f;color:#9998a7;font-size:11px}
+.loading-spinner{width:19px;height:19px;border:2px solid rgba(255,255,255,.13);border-top-color:#b49bff;border-radius:50%;animation:repo-spin .8s linear infinite}
+@keyframes repo-spin{to{transform:rotate(360deg)}}
+.refresh-button{font-size:20px;line-height:1}
+.refresh-button.is-refreshing{animation:repo-spin .8s linear infinite;pointer-events:none}
+.refresh-button:disabled{opacity:.55;cursor:wait}
+.repo-cover-image{opacity:.92;transition:opacity .2s ease}
+.game-card:hover .repo-cover-image{opacity:1}
+.card-art{background-color:#202033}
+.card-art-title{max-width:88%;overflow-wrap:anywhere}
+.card-status{max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.catalog-error{grid-column:1/-1;padding:26px;border:1px solid rgba(255,120,140,.15);border-radius:10px;background:rgba(120,45,65,.08);color:#e6a2b0;font-size:11px;line-height:1.7}
+@media(max-width:700px){.loading-card{min-height:130px}.card-status{max-width:50%}}

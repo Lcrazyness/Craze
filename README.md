@@ -1,42 +1,33 @@
 # CrazE Launcher
 
-A personal browser-based launcher for selected CrazE games and projects.
+A simple hub that automatically lists the public repositories owned by [Lcrazyness](https://github.com/Lcrazyness).
 
 **Live site:** https://lcrazyness.github.io/Craze/
 
-## Repository layout
+## How it works
 
-- `index.html` — main launcher.
-- `studio.html` — CrazE Studio, the library editor.
-- `data/games.json` — public collection catalog.
-- `games/` — browser game packages uploaded from Studio.
-- `assets/covers/` — uploaded thumbnails.
-- `assets/css/` — launcher and Studio styles.
-- `assets/js/` — launcher and Studio logic.
+- The launcher gets the public repository list directly from GitHub's public API.
+- New public repositories appear automatically the next time the launcher syncs.
+- Search, Games, Projects, and Backends & Tools filters help organize the list.
+- Each card links to its GitHub repository. Known browser game/site URLs also get a Play or Open Website action.
+- The launcher uses a local fallback snapshot if GitHub's public API is temporarily rate-limited.
+- There is no separate server, database, token, Studio page, or manual catalog to maintain.
+
+Only public repositories can be shown this way. Private repositories require authentication and should not be exposed to everyone on a public launcher.
+
+## Add a thumbnail
+
+Set a repository's **Social preview** in GitHub: open the repository, go to Settings, find Social preview, and upload an image. The launcher uses GitHub's generated repository preview image when one is available. If a repository has no preview, its card uses the launcher's gradient fallback.
+
+## Browser games
+
+A browser game can be embedded only if it has a public browser URL and allows iframe embedding. Sites that block iframes open in a separate tab. Native Windows `.exe` files cannot run directly inside the browser.
+
+## Files
+
+- `index.html` — launcher page.
+- `assets/js/app.js` — live GitHub sync, filtering, repository cards, details, and game player.
+- `assets/css/styles.css` — launcher design.
+- `assets/css/player.css` — fullscreen player styling.
+- `data/repositories.json` — fallback repository list.
 - `.github/workflows/pages.yml` — GitHub Pages deployment.
-
-## Add games
-
-Open **https://lcrazyness.github.io/Craze/studio.html**.
-
-Studio supports:
-- Linking an existing browser game with a Play URL.
-- Uploading a self-contained HTML file.
-- Pasting a complete HTML document.
-- Uploading a ZIP package with `index.html`, CSS, JavaScript, images, audio, fonts, and WebAssembly assets.
-- Uploading a thumbnail from your computer.
-- Editing or removing entries already in the catalog.
-
-For ZIP packages, put `index.html` at the root (or inside one top-level folder). The current upload limits are 30 files, 25 MB total extracted size, and 10 MB per file. Very large builds should be hosted in a separate repository and linked by URL.
-
-Studio writes the new files and catalog using GitHub's API in one commit. No separate server, database, Node process, or backend is required. To publish, create a fine-grained GitHub token restricted to this repository with **Contents: Read and write** permission. The token is kept in page memory only and is not stored in browser storage or committed to the repository.
-
-## What code can run?
-
-GitHub Pages serves static browser files: HTML, CSS, JavaScript, images, audio, and suitable WebAssembly builds. A ZIP must be a finished browser build. It cannot run Node.js server code, Python servers, PHP, or other backend processes.
-
-A normal Windows `.exe` cannot be launched natively inside a browser. If a game can be built for WebAssembly or exported as an HTML5/browser game, that browser build can be added here. Otherwise, link to its download or source repository and let users run it outside the browser.
-
-## Publish
-
-GitHub Pages deploys through the Actions workflow on pushes to `main`. The launcher and uploaded browser games are static files.
