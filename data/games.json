@@ -4,7 +4,7 @@
     "title": "06-Tiles",
     "type": "game",
     "status": "Playable",
-    "description": "A rhythm game inspired by Magic Tiles. Open the browser version and jump straight into a run.",
+    "description": "A rhythm game inspired by Magic Tiles. Play the browser version and jump straight into a run.",
     "playUrl": "https://lcrazyness.github.io/06-Tiles/",
     "embedUrl": "https://lcrazyness.github.io/06-Tiles/",
     "repoUrl": "https://github.com/Lcrazyness/06-Tiles",
@@ -23,7 +23,7 @@
     "title": "Battle Cats",
     "type": "game",
     "status": "Playable",
-    "description": "A Battle Cats-inspired project with units, enemies, stages, upgrades, and battle systems.",
+    "description": "A browser-based Battle Cats fan remake with a title screen, Cat Base, stage select, units, enemies, upgrades, and battles.",
     "playUrl": "https://lcrazyness.github.io/BattleCats/",
     "embedUrl": "https://lcrazyness.github.io/BattleCats/",
     "repoUrl": "https://github.com/Lcrazyness/BattleCats",
@@ -34,6 +34,104 @@
     "tags": [
       "Strategy",
       "Tower defense"
+    ],
+    "featured": true
+  },
+  {
+    "id": "jupiter-2011",
+    "title": "Jupiter 2011",
+    "type": "game",
+    "status": "In development",
+    "description": "A 3D browser game project with a custom IShowSpeed character, movement, animation, and mission systems.",
+    "playUrl": "https://lcrazyness.github.io/jupiter-2011/",
+    "embedUrl": "https://lcrazyness.github.io/jupiter-2011/",
+    "repoUrl": "https://github.com/Lcrazyness/jupiter-2011",
+    "cover": "",
+    "art": "linear-gradient(135deg,#76583e 0%,#51405f 50%,#202035 100%)",
+    "artTitle": "JUPITER 2011",
+    "artSubtitle": "3D · ACTION",
+    "tags": [
+      "3D",
+      "Open world",
+      "In development"
+    ],
+    "featured": true
+  },
+  {
+    "id": "crazeops",
+    "title": "CrazeOPS",
+    "type": "game",
+    "status": "In development",
+    "description": "A first-person shooter project mixing Black Ops-inspired systems with fast arcade gameplay.",
+    "playUrl": "https://lcrazyness.github.io/CrazeOPS/",
+    "embedUrl": null,
+    "repoUrl": "https://github.com/Lcrazyness/CrazeOPS",
+    "cover": "",
+    "art": "linear-gradient(135deg,#687044 0%,#374b4b 48%,#1b222a 100%)",
+    "artTitle": "CRAZEOPS",
+    "artSubtitle": "FPS · ACTION",
+    "tags": [
+      "FPS",
+      "Shooter",
+      "In development"
+    ],
+    "featured": true
+  },
+  {
+    "id": "magic-tiles-3-playable",
+    "title": "Magic Tiles 3 Playable",
+    "type": "game",
+    "status": "Browser build",
+    "description": "A playable browser project built around Magic Tiles 3 assets and game files.",
+    "playUrl": "https://lcrazyness.github.io/magic-tiles-3-playable/",
+    "embedUrl": "https://lcrazyness.github.io/magic-tiles-3-playable/",
+    "repoUrl": "https://github.com/Lcrazyness/magic-tiles-3-playable",
+    "cover": "",
+    "art": "linear-gradient(135deg,#7650a5 0%,#3c437f 52%,#1b1d34 100%)",
+    "artTitle": "MAGIC TILES 3",
+    "artSubtitle": "MUSIC · RHYTHM",
+    "tags": [
+      "Rhythm",
+      "Browser game"
+    ],
+    "featured": false
+  },
+  {
+    "id": "extremee-tiles",
+    "title": "Extremee Tiles",
+    "type": "game",
+    "status": "Browser project",
+    "description": "A separate tile-game experiment from the CrazE collection.",
+    "playUrl": "https://lcrazyness.github.io/extremee-tiles/index%20(12).html",
+    "embedUrl": null,
+    "repoUrl": "https://github.com/Lcrazyness/extremee-tiles",
+    "cover": "",
+    "art": "linear-gradient(135deg,#396d76 0%,#29445c 50%,#171d2c 100%)",
+    "artTitle": "EXTREMEE TILES",
+    "artSubtitle": "RHYTHM · EXPERIMENT",
+    "tags": [
+      "Rhythm",
+      "Experiment"
+    ],
+    "featured": false
+  },
+  {
+    "id": "webdash",
+    "title": "WebDash",
+    "type": "game",
+    "status": "Online",
+    "description": "A modded Geometry Dash browser demo with online levels, icon customization, game modes, and extra settings.",
+    "playUrl": "https://web-dashers.github.io/",
+    "embedUrl": null,
+    "repoUrl": "https://github.com/Lcrazyness/WebDash",
+    "cover": "",
+    "art": "linear-gradient(135deg,#3d8f78 0%,#2c5e70 48%,#18253a 100%)",
+    "artTitle": "WEBDASH",
+    "artSubtitle": "PLATFORMER · RHYTHM",
+    "tags": [
+      "Platformer",
+      "Rhythm",
+      "Online levels"
     ],
     "featured": true
   },
@@ -57,40 +155,21 @@
     "featured": true
   },
   {
-    "id": "jupiter-2011",
-    "title": "Jupiter 2011",
+    "id": "crazelearning",
+    "title": "Crazelearning",
     "type": "project",
     "status": "In development",
-    "description": "A 3D browser game project with a custom character, movement, animation, and mission systems.",
+    "description": "A CrazE learning and web project. Its repository is included in the collection.",
     "playUrl": null,
     "embedUrl": null,
-    "repoUrl": "https://github.com/Lcrazyness/jupiter-2011",
+    "repoUrl": "https://github.com/Lcrazyness/Crazelearning",
     "cover": "",
-    "art": "linear-gradient(135deg,#76583e 0%,#51405f 50%,#202035 100%)",
-    "artTitle": "JUPITER 2011",
-    "artSubtitle": "3D · ACTION",
+    "art": "linear-gradient(135deg,#486d84 0%,#39436e 48%,#1a1d30 100%)",
+    "artTitle": "CRAZELEARNING",
+    "artSubtitle": "WEB · PROJECT",
     "tags": [
-      "3D",
-      "In development"
-    ],
-    "featured": true
-  },
-  {
-    "id": "crazeops",
-    "title": "CrazeOPS",
-    "type": "project",
-    "status": "In development",
-    "description": "A first-person shooter project combining Black Ops-inspired ideas with fast arcade gameplay.",
-    "playUrl": null,
-    "embedUrl": null,
-    "repoUrl": "https://github.com/Lcrazyness/CrazeOPS",
-    "cover": "",
-    "art": "linear-gradient(135deg,#687044 0%,#374b4b 48%,#1b222a 100%)",
-    "artTitle": "CRAZEOPS",
-    "artSubtitle": "FPS · ACTION",
-    "tags": [
-      "FPS",
-      "In development"
+      "Website",
+      "Project"
     ],
     "featured": false
   }

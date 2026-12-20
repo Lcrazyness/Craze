@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/studio.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script defer src="assets/js/studio.js"></script>
 </head>
 <body class="studio-page">
@@ -73,9 +74,37 @@
             <label class="studio-field"><span>Tags <small>comma separated</small></span><input id="gameTags" placeholder="Action, 3D, Browser game"></label>
           </div>
           <div class="field-divider"><span>LINKS</span></div>
-          <label class="studio-field"><span>Play URL <small>Optional</small></span><input id="playUrl" type="url" placeholder="https://yourname.github.io/game/"></label>
-          <label class="studio-field"><span>Embed URL <small>Optional — only if the site allows iframe embedding</small></span><input id="embedUrl" type="url" placeholder="https://yourname.github.io/game/"></label>
+          <div id="externalPlayFields">
+            <label class="studio-field"><span>Play URL <small>Optional</small></span><input id="playUrl" type="url" placeholder="https://yourname.github.io/game/"></label>
+            <label class="studio-field"><span>Embed URL <small>Optional — only if the site allows iframe embedding</small></span><input id="embedUrl" type="url" placeholder="https://yourname.github.io/game/"></label>
+          </div>
           <label class="studio-field"><span>GitHub repository URL <small>Optional</small></span><input id="repoUrl" type="url" placeholder="https://github.com/yourname/game"></label>
+          <div class="field-divider"><span>GAME BUILD</span></div>
+          <label class="studio-field"><span>How do you want to add this game?</span>
+            <select id="sourceMode">
+              <option value="external">Link to an existing website</option>
+              <option value="html-file">Upload a single HTML file</option>
+              <option value="html-code">Paste HTML code</option>
+              <option value="zip">Upload a ZIP game package</option>
+            </select>
+          </label>
+          <div class="source-help" id="sourceHelp">Use an existing Play URL above. HTML games can also be uploaded directly and hosted by CrazE Launcher.</div>
+          <div class="source-control hidden" id="htmlFileWrap">
+            <label class="studio-field"><span>HTML game file <small>Must be a self-contained .html file</small></span>
+              <input id="htmlGameFile" type="file" accept=".html,text/html">
+            </label>
+          </div>
+          <div class="source-control hidden" id="htmlCodeWrap">
+            <label class="studio-field"><span>Paste your HTML code <small>For a single-file game with inline CSS/JavaScript</small></span>
+              <textarea id="htmlGameCode" rows="10" spellcheck="false" placeholder="<!doctype html>\n<html>\n<head>\n  <title>My game</title>\n</head>\n<body>\n  <h1>My game</h1>\n  <script>\n    // Your game code\n  </script>\n</body>\n</html>"></textarea>
+            </label>
+          </div>
+          <div class="source-control hidden" id="zipWrap">
+            <label class="studio-field"><span>ZIP game package <small>Include index.html and your CSS, JS, images, audio, and other assets</small></span>
+              <input id="zipGameFile" type="file" accept=".zip,application/zip">
+            </label>
+            <p class="package-note">The ZIP must contain index.html at its root (or inside one top-level folder). Maximum 30 files and 25 MB extracted. Upload HTML/CSS/JavaScript browser builds only.</p>
+          </div>
           <div class="field-divider"><span>APPEARANCE</span></div>
           <label class="studio-field"><span>Thumbnail image <small>PNG, JPG, or WebP · up to 5 MB</small></span>
             <input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp">

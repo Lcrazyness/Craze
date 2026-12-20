@@ -1,52 +1,42 @@
 # CrazE Launcher
 
-A personal, browser-based library for selected games and projects created by CrazE.
+A personal browser-based launcher for selected CrazE games and projects.
 
 **Live site:** https://lcrazyness.github.io/Craze/
 
-## Repository structure
+## Repository layout
 
-```text
-Craze/
-├── .github/workflows/pages.yml  # Publishes the static site to GitHub Pages
-├── assets/
-│   ├── covers/                  # Uploaded game/project thumbnails
-│   ├── css/
-│   │   ├── styles.css           # Main launcher design
-│   │   ├── player.css           # Embedded player and fullscreen control
-│   │   └── studio.css           # Creator Studio design
-│   ├── js/
-│   │   ├── app.js               # Library, search, cards, and game player
-│   │   └── studio.js            # GitHub-backed library editor
-│   └── favicon.svg
-├── data/
-│   └── games.json               # Public launcher catalog
-├── index.html
-└── studio.html                  # Add/edit/remove games and projects
-```
+- `index.html` — main launcher.
+- `studio.html` — CrazE Studio, the library editor.
+- `data/games.json` — public collection catalog.
+- `games/` — browser game packages uploaded from Studio.
+- `assets/covers/` — uploaded thumbnails.
+- `assets/css/` — launcher and Studio styles.
+- `assets/js/` — launcher and Studio logic.
+- `.github/workflows/pages.yml` — GitHub Pages deployment.
 
-## Add games using CrazE Studio
+## Add games
 
 Open **https://lcrazyness.github.io/Craze/studio.html**.
 
-1. Create a GitHub fine-grained personal access token.
-2. Under repository access, choose **Only select repositories** and select **Lcrazyness/Craze**.
-3. Under repository permissions, set **Contents** to **Read and write**. Leave other permissions off.
-4. Paste the token into CrazE Studio and connect.
-5. Fill in the title, description, category, links, and optional cover image. Publish.
+Studio supports:
+- Linking an existing browser game with a Play URL.
+- Uploading a self-contained HTML file.
+- Pasting a complete HTML document.
+- Uploading a ZIP package with `index.html`, CSS, JavaScript, images, audio, fonts, and WebAssembly assets.
+- Uploading a thumbnail from your computer.
+- Editing or removing entries already in the catalog.
 
-Studio uploads the cover to `assets/covers/` and updates `data/games.json` through GitHub's API. You do not have to edit code or upload images by hand. The token stays in the page's memory only; it is not saved in localStorage or committed to the repository. Disconnect or close the page to clear it. Do not paste the token on a shared or untrusted computer.
+For ZIP packages, put `index.html` at the root (or inside one top-level folder). The current upload limits are 30 files, 25 MB total extracted size, and 10 MB per file. Very large builds should be hosted in a separate repository and linked by URL.
 
-**Important:** Publishing through Studio still creates commits in this GitHub repository. That is how the public launcher gets a shared, permanent catalog without a separate server or database.
+Studio writes the new files and catalog using GitHub's API in one commit. No separate server, database, Node process, or backend is required. To publish, create a fine-grained GitHub token restricted to this repository with **Contents: Read and write** permission. The token is kept in page memory only and is not stored in browser storage or committed to the repository.
 
-## Game links and iframe support
+## What code can run?
 
-- `playUrl` is the public browser version. If there is no `embedUrl`, the launcher opens the game in a new tab.
-- `embedUrl` is optional. Set it only if the target website allows iframe embedding.
-- The embedded player has its own fullscreen button. The browser can still block fullscreen requests in some environments, and some sites block iframe embedding entirely.
-- `repoUrl` links to the source repository.
-- A project can be listed without a playable URL while it is still in development.
+GitHub Pages serves static browser files: HTML, CSS, JavaScript, images, audio, and suitable WebAssembly builds. A ZIP must be a finished browser build. It cannot run Node.js server code, Python servers, PHP, or other backend processes.
 
-## Hosting
+A normal Windows `.exe` cannot be launched natively inside a browser. If a game can be built for WebAssembly or exported as an HTML5/browser game, that browser build can be added here. Otherwise, link to its download or source repository and let users run it outside the browser.
 
-The launcher is a static website hosted by GitHub Pages. The workflow in `.github/workflows/pages.yml` deploys after changes to `main`. There is no Node.js server, API server, or database to maintain.
+## Publish
+
+GitHub Pages deploys through the Actions workflow on pushes to `main`. The launcher and uploaded browser games are static files.
