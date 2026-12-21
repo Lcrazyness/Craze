@@ -133,3 +133,6 @@ body.compact-mode .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .games-manager-link{margin-top:8px;text-decoration:none}
 :root[data-theme="light"] .play-timer{color:#666078}
 @media(max-width:700px){.play-timer-wrap{display:none}}
+
+.card-playtime{display:flex;align-items:center;gap:6px;margin:0 0 10px;color:#a99bcf;font-size:9px;font-variant-numeric:tabular-nums}
+:root[data-theme="light"] .card-playtime{color:#675b86}

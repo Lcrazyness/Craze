@@ -204,6 +204,7 @@
       '<div class="card-art-title">' + escapeHTML(repo.title) + '<span class="card-art-subtitle">GITHUB REPOSITORY</span></div></div>' +
       '<div class="card-body"><div class="card-topline"><span class="card-category">' + categoryLabel + '</span><span class="card-status">' + escapeHTML(repo.linkStatus) + '</span></div>' +
       '<h3 class="card-title">' + escapeHTML(repo.title) + '</h3><p class="card-description">' + escapeHTML(repo.description) + '</p>' +
+      (repo.timerEnabled ? '<div class="card-playtime" data-playtime="' + escapeHTML(repo.id) + '">⏱ Played ' + escapeHTML(formatDuration(playtime[repo.id] || 0)) + '</div>' : '') +
       '<div class="card-bottom"><span class="card-action"><span>' + actionIcon + '</span>' + action + '</span><span class="card-repo">' + escapeHTML(formatDate(repo.updatedAt)) + '</span></div></div></button></article>';
   }
   function bindGrid(target) {
@@ -420,7 +421,7 @@
     $("modalStatus").textContent = statusFor(repo); $("modalDescription").textContent = repo.description;
     $("modalFacts").innerHTML = (repo.showStats ? '<span>★ ' + repo.stars + ' stars</span><span>⑂ ' + repo.forks + ' forks</span><span>' +
       escapeHTML(repo.language) + '</span><span>Updated ' + escapeHTML(formatDate(repo.updatedAt)) + '</span>' : '') +
-      '<span>Playtime ' + escapeHTML(formatDuration(playtime[repo.id] || 0)) + '</span>';
+      (repo.timerEnabled ? '<span id="modalPlaytime">Playtime ' + escapeHTML(formatDuration(playtime[repo.id] || 0)) + '</span>' : '');
     $("modalFacts").classList.toggle("hidden", !repo.showStats && !repo.timerEnabled);
     $("modalRepo").classList.toggle("hidden", !repo.showGitHubLink);
     $("toggleReadme").classList.toggle("hidden", !repo.showReadme || !repo.checkGithub);
@@ -455,6 +456,17 @@
     if (label) label.textContent = "⏱ " + formatDuration(Math.floor((now - activeTimer.startedAt) / 1000));
     const stop = $("stopTimer");
     if (stop) stop.classList.toggle("hidden", !activeTimer);
+    updatePlaytimeLabels();
+    if (selectedRepository && selectedRepository.id === activeTimer.id) {
+      const fact = $("modalPlaytime");
+      if (fact) fact.textContent = "Playtime " + formatDuration(playtime[activeTimer.id] || 0);
+    }
+  }
+  function updatePlaytimeLabels() {
+    document.querySelectorAll("[data-playtime]").forEach(label => {
+      const id=label.dataset.playtime;
+      label.textContent="⏱ Played " + formatDuration(playtime[id] || 0);
+    });
   }
   function startTimer(repo) {
     stopTimer();

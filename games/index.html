@@ -6,7 +6,20 @@
 <link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script>
 </head>
 <body>
-<div class="admin-shell">
+<section id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+  <form id="unlockForm" class="lock-card">
+    <div class="lock-mark">C</div>
+    <div class="eyebrow">CRAZE CONTROL CENTER</div>
+    <h1 id="lockTitle">Control Center locked</h1>
+    <p>Enter the password to manage your repositories and games.</p>
+    <label for="controlPassword">Password</label>
+    <input id="controlPassword" type="password" autocomplete="current-password" required autofocus>
+    <button class="primary" type="submit">Unlock Control Center</button>
+    <span id="lockError" class="lock-error" role="alert"></span>
+    <a href="../">← Back to CrazE Launcher</a>
+  </form>
+</section>
+<div class="admin-shell hidden">
 <header class="admin-top"><a href="../" class="brand"><span class="brand-mark">C</span><span>CrazE <small>GAME CONTROL</small></span></a><div class="top-actions"><a href="../">← Back to launcher</a><button id="exportConfig" class="primary">Export config.json</button></div></header>
 <main>
 <section class="intro"><div class="eyebrow">CRAZE CONTROL CENTER</div><h1>Games & repository settings</h1><p>Control what appears in your launcher, what can be played, what GitHub information is shown, and how each game behaves.</p></section>

@@ -50,3 +50,10 @@ A browser game can be embedded only if it has a public browser URL and allows if
 - Root-level `thumbnail.png` is scanned automatically in each repository's default branch. If it is missing or invalid, the launcher falls back to GitHub's generated repository preview.
 - Playtime is tracked locally in the browser. Embedded sessions stop when the player closes; external launches can be stopped with the timer control.
 - Update badges appear when a repository's GitHub `updated_at` value changes after the launcher's first sync. They are local to that browser and clear when the repository details are opened.
+
+
+## Control Center access and playtime
+
+- The Games Control Center displays a password prompt and remembers an unlock only for the current browser tab session.
+- This is a lightweight front-end gate, not strong authentication: because GitHub Pages serves public static files, someone determined can inspect or bypass client-side checks. Do not store sensitive information here. Real access control requires a private app/backend or authenticated server-side service.
+- Game playtime is displayed on repository cards and in repository details for regular launcher visitors. Each visitor's time is saved locally in their own browser; it is not a shared global leaderboard or account-wide statistic.
