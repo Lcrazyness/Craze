@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014"><title>Manage Games · CrazE Launcher</title>
+<link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script>
+</head>
+<body>
+<div class="admin-shell">
+<header class="admin-top"><a href="../" class="brand"><span class="brand-mark">C</span><span>CrazE <small>GAME CONTROL</small></span></a><div class="top-actions"><a href="../">← Back to launcher</a><button id="exportConfig" class="primary">Export config.json</button></div></header>
+<main>
+<section class="intro"><div class="eyebrow">CRAZE CONTROL CENTER</div><h1>Games & repository settings</h1><p>Control what appears in your launcher, what can be played, what GitHub information is shown, and how each game behaves.</p></section>
+<section class="stats" id="stats"></section>
+<div class="workspace">
+<aside class="repo-panel"><div class="panel-title"><h2>Repositories</h2><input id="repoSearch" placeholder="Find a repository…"></div><div id="repoList" class="repo-list"><p class="muted">Loading repositories…</p></div></aside>
+<section class="editor-panel">
+<div class="editor-heading"><div><div class="eyebrow">SELECTED REPOSITORY</div><h2 id="editorTitle">Choose a repository</h2><p id="editorSubtitle">Select one on the left to edit its settings.</p></div><span id="saveState" class="save-state">Ready</span></div>
+<form id="gameForm" class="hidden">
+<div class="field-grid">
+<label>Display name<input id="title" type="text"></label>
+<label>Category<select id="category"><option value="game">Game</option><option value="project">Project</option><option value="tool">Backend / tool</option></select></label>
+<label class="wide">Description<textarea id="description" rows="2"></textarea></label>
+<label class="wide">Play URL<input id="playUrl" type="url" placeholder="https://example.github.io/Game/"></label>
+<label class="wide">Thumbnail URL<input id="thumbnail" type="url" placeholder="https://raw.githubusercontent.com/OWNER/REPO/main/thumbnail.png"></label>
+<label class="wide">Tags<input id="tags" type="text" placeholder="Action, 3D, Multiplayer"></label>
+</div>
+<div class="toggle-grid">
+<label><input id="visible" type="checkbox"><span><strong>Show in library</strong><small>Completely hide this repository from the launcher when disabled.</small></span></label>
+<label><input id="showInGames" type="checkbox"><span><strong>Show in Games section</strong><small>Controls whether it appears in the Games category.</small></span></label>
+<label><input id="playable" type="checkbox"><span><strong>Playable / launchable</strong><small>Enables the Play or Open button when a URL is supplied.</small></span></label>
+<label><input id="embed" type="checkbox"><span><strong>Embed in launcher</strong><small>Open inside the fullscreen player instead of a new tab.</small></span></label>
+<label><input id="featured" type="checkbox"><span><strong>Featured project</strong><small>Allow this project to be selected for the home banner.</small></span></label>
+<label><input id="checkGithub" type="checkbox"><span><strong>Check GitHub activity</strong><small>Track changes and allow README loading for this repository.</small></span></label>
+<label><input id="showGitHubLink" type="checkbox"><span><strong>Show GitHub link</strong><small>Show the repository link in its details.</small></span></label>
+<label><input id="showStats" type="checkbox"><span><strong>Show GitHub stats</strong><small>Show stars, forks, language, and last update date.</small></span></label>
+<label><input id="showReadme" type="checkbox"><span><strong>Show README preview</strong><small>Allow the launcher to load README.md on demand.</small></span></label>
+<label><input id="showUpdates" type="checkbox"><span><strong>Show update tag</strong><small>Show the NEW UPDATE label when GitHub activity changes.</small></span></label>
+<label><input id="timerEnabled" type="checkbox"><span><strong>Track playtime</strong><small>Count time spent in this game's launcher session.</small></span></label>
+</div>
+<div class="form-actions"><button type="submit" class="primary">Save settings</button><button type="button" id="resetGame" class="secondary">Reset this game</button></div>
+</form>
+<div id="emptyEditor" class="empty-editor">Choose a repository from the list to edit its settings.</div>
+</section>
+</div>
+<section class="bottom-note"><h2>How saving works</h2><p>Changes save immediately in this browser and are applied to the launcher on this device. To publish them for everyone, select <strong>Export config.json</strong>, then replace <code>games/config.json</code> in the CrazE GitHub repository with the downloaded file and commit it.</p><p><a href="https://github.com/Lcrazyness/Craze/edit/main/games/config.json" target="_blank" rel="noopener">Open config.json on GitHub ↗</a></p></section>
+</main>
+</div>
+</body></html>

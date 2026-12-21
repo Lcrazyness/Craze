@@ -14,8 +14,15 @@
     favorites: "craze-launcher-favorites-v1", pinned: "craze-launcher-pinned-v1",
     recent: "craze-launcher-recent-v1", hidden: "craze-launcher-hidden-v1",
     covers: "craze-launcher-covers-v1", theme: "craze-launcher-theme-v1",
-    compact: "craze-launcher-compact-v1", sort: "craze-launcher-sort-v1"
+    compact: "craze-launcher-compact-v1", sort: "craze-launcher-sort-v1",
+    gameConfig: "craze-launcher-game-config-v1", updates: "craze-launcher-update-state-v1",
+    playtime: "craze-launcher-playtime-v1"
   };
+  const GAME_CONFIG_URL = "games/config.json";
+  let gameConfig = { defaults:{}, repositories:{} };
+  let updateState = readObject(STORAGE.updates);
+  let playtime = readObject(STORAGE.playtime);
+  let activeTimer = null, timerInterval = null;
   let repositories = [];
   let favorites = readSet(STORAGE.favorites);
   let pinned = readSet(STORAGE.pinned);
@@ -111,27 +118,45 @@
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
     } catch { return ""; }
   }
+  function configFor(name) {
+    const overrides = gameConfig.repositories || {};
+    return Object.assign({}, gameConfig.defaults || {}, overrides[name] || {});
+  }
   function normalizeRepository(repo) {
-    const category = categoryFor(repo), title = titleFor(repo), play = playFor(repo);
+    const id = repo.full_name || OWNER + "/" + repo.name;
+    const config = configFor(repo.name);
+    const inferredCategory = categoryFor(repo);
+    const category = ["game","project","tool"].includes(config.category) ? config.category : inferredCategory;
+    const title = config.title || titleFor(repo);
+    const defaultPlay = playFor(repo);
+    const playable = config.playable === true;
+    const playUrl = playable ? safeImageUrl(config.playUrl || (defaultPlay && defaultPlay.url) || repo.homepage) : "";
+    const embed = Boolean(playable && config.embed);
     const updated = repo.updated_at || "";
     const cacheKey = updated ? Math.floor(new Date(updated).getTime() / 1000) : "1";
     const baseImageUrl = "https://opengraph.githubassets.com/" + cacheKey + "/" + OWNER + "/" + encodeURIComponent(repo.name);
-    const id = repo.full_name || OWNER + "/" + repo.name;
+    const thumbnail = safeImageUrl(config.thumbnail);
+    const update = updateState[id] || {};
     return {
-      id, name:repo.name, title, type:category,
+      id, name:repo.name, title, type:category, config,
+      visible:config.visible !== false, showInGames:config.showInGames !== false,
+      checkGithub:config.checkGithub !== false, showGitHubLink:config.showGitHubLink !== false,
+      showStats:config.showStats !== false, showReadme:config.showReadme !== false,
+      showUpdates:config.showUpdates !== false, timerEnabled:config.timerEnabled !== false,
+      featured:config.featured === true, isNewUpdate:update.isNew === true,
       status:repo.language || (category === "tool" ? "Backend / tool" : "Repository"),
-      linkStatus:play ? (play.embed ? "Playable" : "Website linked") : "GitHub only",
-      description:repo.description || (category === "tool" ? "Supporting backend or tool repository." : "No repository description has been added yet."),
+      linkStatus:playUrl ? (embed ? "Playable" : "Website linked") : "GitHub only",
+      description:config.description || repo.description || (category === "tool" ? "Supporting backend or tool repository." : "No repository description has been added yet."),
       repoUrl:repo.html_url || "https://github.com/" + OWNER + "/" + repo.name,
-      playUrl:play ? play.url : null, embed:Boolean(play && play.embed),
-      baseImageUrl, imageUrl:safeImageUrl(customCovers[id]) || baseImageUrl,
+      playUrl:playUrl || null, embed,
+      baseImageUrl, imageUrl:safeImageUrl(customCovers[id]) || thumbnail || baseImageUrl,
       updatedAt:updated, createdAt:repo.created_at || "", defaultBranch:repo.default_branch || "main",
       stars:Number(repo.stargazers_count) || 0, forks:Number(repo.forks_count) || 0,
       language:repo.language || "Not specified",
-      tags:[repo.language, category === "tool" ? "Backend" : category === "game" ? "Game" : "Project"].filter(Boolean)
+      tags:[repo.language, category === "tool" ? "Backend" : category === "game" ? "Game" : "Project"].concat(Array.isArray(config.tags) ? config.tags : []).filter(Boolean)
     };
   }
-  function visibleRepositories() { return repositories.filter(repo => !hidden.has(repo.id)); }
+  function visibleRepositories() { return repositories.filter(repo => repo.visible && !hidden.has(repo.id)); }
   function sortItems(items) {
     const mode = sortSelect.value || "updated", sorted = items.slice();
     if (mode === "name") sorted.sort((a,b) => a.title.localeCompare(b.title));
@@ -143,7 +168,7 @@
   function currentItems() {
     const term = searchInput.value.trim().toLowerCase();
     let items = visibleRepositories();
-    if (currentView === "games") items = items.filter(repo => repo.type === "game");
+    if (currentView === "games") items = items.filter(repo => repo.type === "game" && repo.showInGames);
     else if (currentView === "projects") items = items.filter(repo => repo.type === "project");
     else if (currentView === "tools") items = items.filter(repo => repo.type === "tool");
     else if (currentView === "favorites") items = items.filter(repo => favorites.has(repo.id));
@@ -166,7 +191,7 @@
     const actionIcon = repo.playUrl ? (repo.embed ? "▶" : "↗") : "⌘";
     const image = '<img class="repo-cover-image" src="' + escapeHTML(repo.imageUrl) + '" alt="" loading="lazy">';
     const categoryLabel = repo.type === "tool" ? "BACKEND / TOOL" : repo.type.toUpperCase();
-    const badge = repo.playUrl ? (repo.embed ? "PLAYABLE" : "WEBSITE") : (repo.type === "tool" ? "SUPPORTING TOOL" : "GITHUB REPO");
+    const badge = repo.isNewUpdate && repo.showUpdates ? "NEW UPDATE" : (repo.playUrl ? (repo.embed ? "PLAYABLE" : "WEBSITE") : (repo.type === "tool" ? "SUPPORTING TOOL" : "GITHUB REPO"));
     return '<article class="game-card" data-repo-id="' + escapeHTML(repo.id) + '">' +
       '<div class="card-management">' +
       '<button class="card-favorite' + (favorite ? " selected" : "") + '" data-favorite="' + escapeHTML(repo.id) + '" type="button" aria-label="' + (favorite ? "Remove favorite" : "Add favorite") + '" aria-pressed="' + favorite + '">★</button>' +
@@ -199,7 +224,7 @@
   }
   function renderFeatured() {
     const available = visibleRepositories();
-    featuredRepository = available.find(repo => pinned.has(repo.id)) ||
+    featuredRepository = available.find(repo => repo.featured) || available.find(repo => pinned.has(repo.id)) ||
       available.find(repo => repo.playUrl && repo.name.toLowerCase() !== "craze") || sortItems(available)[0] || null;
     const banner = $("featuredBanner");
     if (!featuredRepository) {
@@ -228,11 +253,12 @@
     $("updatesShelf").classList.toggle("hidden", currentView !== "discover");
     renderGrid($("pinnedGrid"), pinnedItems.slice(0,3));
     renderGrid($("recentGrid"), recentItems);
-    const updates = sortItems(available).slice(0,4);
+    const taggedUpdates = sortItems(available.filter(repo => repo.isNewUpdate && repo.showUpdates));
+    const updates = (taggedUpdates.length ? taggedUpdates : sortItems(available).filter(repo => repo.showUpdates)).slice(0,4);
     $("updatesList").innerHTML = updates.map(repo =>
       '<button class="update-row" type="button" data-update-open="' + escapeHTML(repo.id) + '">' +
       '<span class="update-icon">' + (repo.playUrl ? "▶" : "▦") + '</span><span class="update-copy"><strong>' + escapeHTML(repo.title) +
-      '</strong><small>' + escapeHTML(repo.description) + '</small></span><span class="update-date">Updated ' +
+      '</strong><small>' + escapeHTML(repo.description) + '</small></span>' + (repo.isNewUpdate ? '<span class="update-tag">UPDATE</span>' : '') + '<span class="update-date">Updated ' +
       escapeHTML(formatDate(repo.updatedAt)) + '</span><span class="update-arrow">↗</span></button>'
     ).join("") || '<div class="settings-empty">No repositories to show yet.</div>';
     $("updatesList").querySelectorAll("[data-update-open]").forEach(button => button.addEventListener("click", () => openDetails(button.dataset.updateOpen)));
@@ -250,6 +276,34 @@
     renderShelves(); renderFeatured();
   }
 
+  async function loadGameConfig() {
+    try {
+      const response = await fetch(GAME_CONFIG_URL, {cache:"no-store"});
+      if (response.ok) gameConfig = await response.json();
+    } catch (error) { console.warn("CrazE game settings could not load:", error); }
+    const localOverrides = readObject(STORAGE.gameConfig);
+    if (localOverrides && localOverrides.repositories) {
+      gameConfig = Object.assign({}, gameConfig, localOverrides, {
+        defaults:Object.assign({}, gameConfig.defaults || {}, localOverrides.defaults || {}),
+        repositories:Object.assign({}, gameConfig.repositories || {}, localOverrides.repositories || {})
+      });
+    }
+  }
+  function trackRepositoryUpdates(rawRepositories) {
+    let changed = false;
+    rawRepositories.forEach(repo => {
+      const id = repo.full_name || OWNER + "/" + repo.name;
+      const config = configFor(repo.name);
+      if (config.checkGithub === false) return;
+      const stamp = repo.updated_at || "";
+      if (!updateState[id]) updateState[id] = {updatedAt:stamp,isNew:false};
+      else if (stamp && updateState[id].updatedAt && stamp !== updateState[id].updatedAt) {
+        updateState[id] = {updatedAt:stamp,isNew:true,detectedAt:new Date().toISOString()};
+      } else if (stamp && !updateState[id].updatedAt) updateState[id].updatedAt = stamp;
+      changed = true;
+    });
+    if (changed) save(STORAGE.updates,updateState);
+  }
   async function loadFallback() {
     try {
       const response = await fetch("data/repositories.json", { cache:"no-store" });
@@ -276,6 +330,7 @@
         if (!Array.isArray(batch)) throw new Error("GitHub returned an unexpected response.");
         all.push(...batch); if (batch.length < 100) break; page += 1;
       }
+      trackRepositoryUpdates(all);
       repositories = all.map(normalizeRepository);
       render(); $("syncStatus").textContent = "Live from GitHub · " + repositories.length + " repos";
     } catch (error) {
@@ -315,6 +370,7 @@
   }
 
   async function loadReadme(repo) {
+    if (!repo.showReadme || !repo.checkGithub) return;
     const requestId = ++readmeRequest;
     $("readmeStatus").textContent = "Fetching README from GitHub…";
     $("readmeText").textContent = "Loading…";
@@ -344,14 +400,24 @@
     const repo = repositories.find(item => item.id === id);
     if (!repo || hidden.has(repo.id)) return;
     selectedRepository = repo;
+    if (repo.isNewUpdate) {
+      updateState[repo.id] = Object.assign({}, updateState[repo.id], {isNew:false});
+      save(STORAGE.updates,updateState);
+      repo.isNewUpdate = false;
+    }
     $("modalCover").style.background = "linear-gradient(135deg,#373052,#14141c)";
     $("modalCover").style.backgroundImage = "linear-gradient(0deg,rgba(0,0,0,.58),transparent 70%),url(" + JSON.stringify(repo.imageUrl) + ")";
     $("modalCover").style.backgroundSize = "cover"; $("modalCover").style.backgroundPosition = "center";
     $("modalCoverTitle").textContent = repo.title; $("modalTitle").textContent = repo.title;
     $("modalType").textContent = repo.type === "tool" ? "Backend / tool" : repo.type;
     $("modalStatus").textContent = statusFor(repo); $("modalDescription").textContent = repo.description;
-    $("modalFacts").innerHTML = '<span>★ ' + repo.stars + ' stars</span><span>⑂ ' + repo.forks + ' forks</span><span>' +
-      escapeHTML(repo.language) + '</span><span>Updated ' + escapeHTML(formatDate(repo.updatedAt)) + '</span>';
+    $("modalFacts").innerHTML = (repo.showStats ? '<span>★ ' + repo.stars + ' stars</span><span>⑂ ' + repo.forks + ' forks</span><span>' +
+      escapeHTML(repo.language) + '</span><span>Updated ' + escapeHTML(formatDate(repo.updatedAt)) + '</span>' : '') +
+      '<span>Playtime ' + escapeHTML(formatDuration(playtime[repo.id] || 0)) + '</span>';
+    $("modalFacts").classList.toggle("hidden", !repo.showStats && !repo.timerEnabled);
+    $("modalRepo").classList.toggle("hidden", !repo.showGitHubLink);
+    $("toggleReadme").classList.toggle("hidden", !repo.showReadme || !repo.checkGithub);
+    $("readmePanel").classList.toggle("hidden", !repo.showReadme || !repo.checkGithub);
     $("modalTags").innerHTML = (repo.tags || []).map(tag => '<span class="modal-tag">' + escapeHTML(tag) + '</span>').join("");
     $("modalRepo").href = repo.repoUrl;
     $("modalPlay").textContent = repo.playUrl ? (repo.embed ? "▶  Play here" : "↗  Open website") : "No browser build linked";
@@ -365,6 +431,40 @@
     updateModalManagement(); detailsModal.classList.remove("hidden");
   }
   function closeDetails() { detailsModal.classList.add("hidden"); selectedRepository = null; readmeRequest += 1; }
+  function formatDuration(seconds) {
+    const value = Math.max(0,Math.floor(Number(seconds) || 0));
+    const hours = Math.floor(value / 3600), minutes = Math.floor((value % 3600) / 60), secs = value % 60;
+    return hours ? hours + "h " + String(minutes).padStart(2,"0") + "m" : minutes + "m " + String(secs).padStart(2,"0") + "s";
+  }
+  function timerTick() {
+    if (!activeTimer) return;
+    const now = Date.now(), delta = Math.max(0,Math.floor((now - activeTimer.lastTick) / 1000));
+    if (delta > 0) {
+      playtime[activeTimer.id] = (Number(playtime[activeTimer.id]) || 0) + delta;
+      activeTimer.lastTick += delta * 1000;
+      save(STORAGE.playtime,playtime);
+    }
+    const label = $("playTimer");
+    if (label) label.textContent = "⏱ " + formatDuration(Math.floor((now - activeTimer.startedAt) / 1000));
+    const stop = $("stopTimer");
+    if (stop) stop.classList.toggle("hidden", !activeTimer);
+  }
+  function startTimer(repo) {
+    stopTimer();
+    if (!repo.timerEnabled) return;
+    activeTimer = {id:repo.id,startedAt:Date.now(),lastTick:Date.now()};
+    $("playTimer").textContent = "⏱ 0m 00s";
+    $("stopTimer").classList.remove("hidden");
+    timerInterval = window.setInterval(timerTick,1000);
+  }
+  function stopTimer() {
+    if (activeTimer) timerTick();
+    activeTimer = null;
+    if (timerInterval) window.clearInterval(timerInterval);
+    timerInterval = null;
+    $("stopTimer")?.classList.add("hidden");
+    $("playTimer").textContent = "⏱ Timer idle";
+  }
   function recordRecent(repo) {
     recent = [repo.id].concat(recent.filter(id => id !== repo.id)).slice(0,20);
     save(STORAGE.recent,recent);
@@ -372,7 +472,7 @@
   function startRepository(repo) {
     if (!repo) return;
     if (!repo.playUrl) { openDetails(repo.id); return; }
-    recordRecent(repo); render();
+    recordRecent(repo); startTimer(repo); render();
     if (repo.embed) {
       $("playerTitle").textContent = repo.title; $("openInNewTab").href = repo.playUrl;
       gameFrame.src = repo.playUrl; playerModal.classList.remove("hidden");
@@ -418,6 +518,7 @@
   function closePlayer() {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     playerModal.classList.add("hidden"); gameFrame.src = "about:blank";
+    if (activeTimer) stopTimer();
   }
   function renderHiddenRepositories() {
     const list = repositories.filter(repo => hidden.has(repo.id));
@@ -468,6 +569,7 @@
   $("closePlayer").addEventListener("click",closePlayer);
   fullscreenButton.addEventListener("click",enterFullscreen);
   refreshButton.addEventListener("click",loadRepositories);
+  $("stopTimer").addEventListener("click",stopTimer);
   $("featuredLaunch").addEventListener("click",() => startRepository(featuredRepository));
   $("featuredDetails").addEventListener("click",() => { if (featuredRepository) openDetails(featuredRepository.id); });
   $("clearSearch").addEventListener("click",() => { searchInput.value = ""; render(); searchInput.focus(); });
@@ -495,5 +597,6 @@
   });
 
   applyPreferences();
-  loadFallback().finally(loadRepositories);
+  loadGameConfig().finally(() => loadFallback().finally(loadRepositories));
+  window.addEventListener("beforeunload",() => { if (activeTimer) timerTick(); });
 })();

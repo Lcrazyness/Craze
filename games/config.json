@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "defaults": {
+    "visible": true,
+    "showInGames": true,
+    "playable": false,
+    "playUrl": "",
+    "embed": false,
+    "checkGithub": true,
+    "showGitHubLink": true,
+    "showStats": true,
+    "showReadme": true,
+    "showUpdates": true,
+    "timerEnabled": true,
+    "featured": false,
+    "category": "project",
+    "thumbnail": "",
+    "tags": []
+  },
+  "repositories": {
+    "06-Tiles": {
+      "category": "game",
+      "playable": true,
+      "playUrl": "https://lcrazyness.github.io/06-Tiles/",
+      "embed": true,
+      "thumbnail": "https://raw.githubusercontent.com/Lcrazyness/06-Tiles/main/thumbnail.png",
+      "featured": true,
+      "tags": [
+        "Magic Tiles",
+        "Rhythm"
+      ]
+    },
+    "BattleCats": {
+      "category": "game",
+      "playable": true,
+      "playUrl": "https://lcrazyness.github.io/BattleCats/",
+      "embed": true,
+      "tags": [
+        "Strategy",
+        "Tower Defense"
+      ]
+    },
+    "jupiter-2011": {
+      "category": "game",
+      "tags": [
+        "Open World",
+        "3D"
+      ]
+    },
+    "CrazeOPS": {
+      "category": "game",
+      "tags": [
+        "FPS",
+        "Action"
+      ]
+    },
+    "magic-tiles-3-playable": {
+      "category": "game",
+      "tags": [
+        "Rhythm"
+      ]
+    },
+    "extremee-tiles": {
+      "category": "game",
+      "tags": [
+        "Rhythm"
+      ]
+    },
+    "WebDash": {
+      "category": "game",
+      "playable": true,
+      "playUrl": "https://web-dashers.github.io/",
+      "embed": false,
+      "tags": [
+        "Geometry Dash",
+        "Web Game"
+      ]
+    },
+    "WebBlox": {
+      "category": "project",
+      "showInGames": false,
+      "showInUpdates": true,
+      "tags": [
+        "Roblox",
+        "Web"
+      ]
+    },
+    "WebBlox-Backend": {
+      "category": "tool",
+      "showInGames": false,
+      "playable": false,
+      "timerEnabled": false
+    },
+    "06-Tiles-Backend": {
+      "category": "tool",
+      "showInGames": false,
+      "playable": false,
+      "timerEnabled": false
+    },
+    "Crazelearning": {
+      "category": "project",
+      "showInGames": false
+    },
+    "Craze": {
+      "category": "project",
+      "showInGames": false,
+      "playable": true,
+      "playUrl": "https://lcrazyness.github.io/Craze/",
+      "embed": false,
+      "timerEnabled": false
+    }
+  }
+}

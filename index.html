@@ -29,6 +29,7 @@
         <button class="nav-item" data-view="pinned"><span class="nav-icon">⌖</span><span>Pinned</span></button>
         <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span><span>Recently played</span></button>
         <button class="nav-item" data-view="updates"><span class="nav-icon">↻</span><span>Updates</span></button>
+        <a class="nav-item games-manager-link" href="games/"><span class="nav-icon">⚙</span><span>Manage games</span></a>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-divider"></div>
@@ -42,6 +43,7 @@
         <div class="breadcrumb"><span>CrazE</span><span class="crumb-slash">/</span><strong id="currentSection">Discover</strong></div>
         <div class="topbar-actions">
           <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search your library" autocomplete="off"><kbd>/</kbd></label>
+          <div class="play-timer-wrap"><span id="playTimer" class="play-timer">⏱ Timer idle</span><button id="stopTimer" class="stop-timer hidden" type="button">Stop</button></div>
           <button class="icon-button refresh-button" id="refreshRepos" type="button" aria-label="Refresh repositories" title="Refresh from GitHub">↻</button>
           <button class="icon-button" id="openSettings" type="button" aria-label="Launcher settings" title="Settings">⚙</button>
           <a class="icon-button" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" title="GitHub profile">↗</a>
@@ -93,7 +95,7 @@
         <div class="modal-actions"><button class="primary-button" id="modalPlay">Open project</button><a class="secondary-button" id="modalRepo" href="#" target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a></div>
         <div class="modal-management"><button class="manage-button" id="modalFavorite" type="button">☆ Add favorite</button><button class="manage-button" id="modalPin" type="button">⌖ Pin</button><button class="manage-button" id="modalCoverEdit" type="button">▧ Custom cover</button><button class="manage-button danger-button" id="modalHide" type="button">Hide from library</button></div>
         <p class="modal-note" id="modalNote"></p>
-        <section class="readme-panel"><div class="readme-heading"><div><strong>Repository README</strong><span id="readmeStatus">Loads from GitHub when opened</span></div><button class="manage-button" id="toggleReadme" type="button">Show README</button></div><div class="readme-content hidden" id="readmeContent"><pre id="readmeText"></pre></div></section>
+        <section class="readme-panel" id="readmePanel"><div class="readme-heading"><div><strong>Repository README</strong><span id="readmeStatus">Loads from GitHub when opened</span></div><button class="manage-button" id="toggleReadme" type="button">Show README</button></div><div class="readme-content hidden" id="readmeContent"><pre id="readmeText"></pre></div></section>
       </div>
     </div>
   </div>
