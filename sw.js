@@ -1,8 +1,8 @@
 "use strict";
-const CACHE_NAME="craze-shell-v1";
+const CACHE_NAME="craze-shell-v2";
 const scopeUrl=new URL(self.registration.scope);
 const BASE=scopeUrl.pathname;
-const CORE=["","index.html","studio/","arcade/","arcade/game.html","profile/","games/","assets/css/styles.css","assets/css/library.css","assets/css/player.css","assets/js/app.js","assets/js/pwa.js","assets/favicon.svg","manifest.webmanifest","data/featured.json"].map(path=>BASE+path);
+const CORE=["","index.html","studio/","studio/index.html","studio/studio.css","studio/studio.js","arcade/","arcade/game.html","profile/","games/","assets/css/styles.css","assets/css/library.css","assets/css/player.css","assets/js/app.js","assets/js/pwa.js","assets/favicon.svg","manifest.webmanifest","data/featured.json"].map(path=>BASE+path);
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await Promise.all(CORE.map(async path=>{try{await cache.add(new Request(new URL(path,scopeUrl),{cache:"reload"}));}catch(error){console.warn("CrazE cache skipped:",path,error);}});})));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(name=>name.startsWith("craze-shell-")&&name!==CACHE_NAME).map(name=>caches.delete(name)))).then(()=>self.clients.claim()));});
 self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});

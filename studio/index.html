@@ -1,9 +1,104 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014"><title>CrazE Studio</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head><body>
-<header class="studio-top"><a class="brand" href="../"><span class="brand-mark">C</span><span>CrazE <small>STUDIO</small></span></a><div class="project-title"><input id="projectName" value="My first game"><span id="saveStatus">Not saved yet</span></div><nav><a href="../arcade/">Arcade</a><a href="../profile/">My stats</a><a href="../">Launcher</a></nav></header>
-<main class="studio-shell"><section class="welcome-row"><div><div class="eyebrow">MAKE SOMETHING PLAYABLE</div><h1>Game Studio</h1><p>Write code, import a game folder, preview it, and package it for CrazE.</p></div><div class="top-actions"><button id="newProject" class="button secondary">New project</button><button id="saveProject" class="button secondary">Save</button><button id="runGame" class="button primary">▶ Run game</button></div></section>
-<section class="toolbar"><div class="tool-group"><button id="importFiles" class="button secondary">Import files</button><button id="importFolder" class="button secondary">Import folder</button><button id="exportPackage" class="button secondary">Export .craze.json</button><button id="exportHtml" class="button secondary">Download HTML</button></div><span class="hint">Ctrl + S to save · Ctrl + Enter to run</span></section>
-<section class="workspace"><aside class="file-panel"><div class="panel-heading"><strong>PROJECT FILES</strong><button id="addFile">＋</button></div><div id="fileList" class="file-list"></div><div class="import-note">Import an HTML file or an entire folder. Relative images, audio, CSS, and JavaScript files are bundled into the project.</div><input id="filePicker" type="file" multiple hidden><input id="folderPicker" type="file" multiple webkitdirectory directory hidden></aside>
-<section class="editor-panel"><div class="editor-heading"><span id="activeFileName">index.html</span><span id="editorLanguage">HTML</span></div><textarea id="codeEditor" spellcheck="false" autocomplete="off" aria-label="Game source code"></textarea><div class="editor-footer"><span id="fileStatus">Ready</span><span>Local project · no GitHub key needed</span></div></section>
-<section class="preview-panel"><div class="preview-heading"><div><strong>LIVE PREVIEW</strong><span id="previewStatus">Run your project to test it.</span></div><div class="preview-actions"><button id="refreshPreview" class="button secondary">Refresh</button><button id="openPreview" class="button secondary">New tab</button></div></div><iframe id="preview" title="Game preview" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-downloads"></iframe></section></section>
-<section class="publish-panel"><div class="publish-intro"><div class="eyebrow">SHARE YOUR GAME</div><h2>Publish options</h2><p>Use a hosted link for everyone, or export a portable project file. No GitHub key is needed.</p></div><div class="publish-grid"><article class="publish-card"><h3>Publish a hosted game</h3><p>Paste a GitHub repository, GitHub Pages URL, or public HTML game link. Add it to your local Arcade or request a Featured listing.</p><label>Game URL<input id="publishUrl" type="url" placeholder="https://username.github.io/my-game/"></label><label>Short description<input id="publishDescription" type="text" placeholder="What is your game about?"></label><div class="button-row"><button id="addLinkGame" class="button secondary">Add to My Arcade</button><button id="submitFeatured" class="button primary">Submit for Featured</button></div><p class="small-note" id="publishStatus">Direct links can open in a new tab when their host blocks embedding.</p></article><article class="publish-card"><h3>Publish project files</h3><p>Export a .craze.json package or one self-contained HTML file. Host it on GitHub Pages or another static host, then share the link.</p><div class="package-actions"><button id="saveToArcade" class="button secondary">Save project to My Arcade</button><button id="copyPublishGuide" class="button secondary">Copy publish guide</button></div><p class="small-note">Local files are playable in this browser until you host them. CrazE cannot publish a file from your computer without a hosting service.</p></article></div></section>
-<footer class="studio-footer"><span>CrazE Studio · HTML, CSS, JavaScript, and .craze.json projects</span><a href="../">Back to Launcher</a></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>CrazE Studio</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/ace.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.6/ext-language_tools.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header class="studio-top">
+  <a class="brand" href="../"><span class="brand-mark">C</span><span>CrazE <small>STUDIO</small></span></a>
+  <div class="project-title"><input id="projectName" value="My first game" aria-label="Project name"><span id="saveStatus">Loading project…</span></div>
+  <nav><a href="../arcade/">Arcade</a><a href="../profile/">My stats</a><a href="../">Launcher</a></nav>
+</header>
+<main class="studio-shell">
+  <section class="welcome-row">
+    <div><div class="eyebrow">BUILD · TEST · CREATE</div><h1>Game Studio</h1><p>A browser game workspace for code, scenes, assets, animation, and 3D experiments.</p></div>
+    <div class="top-actions">
+      <select id="templateSelect" aria-label="Project template"><option value="blank">Blank project</option><option value="clicker">2D clicker</option><option value="platformer">2D platformer</option><option value="topdown">Top-down adventure</option><option value="rhythm">Rhythm game</option><option value="tower">Tower defense</option><option value="three">3D starter</option></select>
+      <button id="newProject" class="button secondary">New project</button><button id="saveProject" class="button secondary">Save</button><button id="runGame" class="button primary">▶ Run</button>
+    </div>
+  </section>
+  <section class="toolbar">
+    <div class="tool-group">
+      <button id="importFiles" class="button secondary">Import files</button><button id="importFolder" class="button secondary">Import folder</button>
+      <button id="addAsset" class="button secondary">＋ Add asset</button><button id="addFileTop" class="button secondary">＋ File</button>
+      <button id="exportPackage" class="button secondary">Export project</button><button id="exportZip" class="button secondary">Export ZIP</button><button id="exportHtml" class="button secondary">Download HTML</button>
+    </div>
+    <div class="toolbar-right"><span class="hint">Ctrl / ⌘ + S save · Ctrl / ⌘ + Enter run · Ctrl / ⌘ + F find</span><span id="fpsBadge" class="status-chip">FPS --</span></div>
+  </section>
+  <section class="studio-workspace">
+    <aside class="sidebar">
+      <div class="side-tabs" id="sideTabs">
+        <button class="active" data-side="files">Files</button><button data-side="assets">Assets</button><button data-side="objects">Objects</button><button data-side="versions">History</button><button data-side="systems">Systems</button>
+      </div>
+      <div id="sideContent" class="side-content"></div>
+      <div class="sidebar-bottom"><span id="projectFileCount">0 files</span><span id="storageLabel">Saved locally</span></div>
+      <input id="filePicker" type="file" multiple hidden>
+      <input id="folderPicker" type="file" multiple webkitdirectory directory hidden>
+      <input id="assetPicker" type="file" multiple accept="image/*,audio/*,video/*,.json,.woff,.woff2,.ttf" hidden>
+    </aside>
+    <section class="center-column">
+      <div class="work-tabs" id="workTabs">
+        <button class="active" data-work="code">⌘ Code</button><button data-work="scene">▦ Scene</button><button data-work="animation">▣ Animation</button><button data-work="three">◇ 3D Lab</button><button data-work="test">▶ Test & Debug</button>
+      </div>
+      <section id="work-code" class="work-view active">
+        <div class="code-toolbar">
+          <div><strong id="activeFileName">index.html</strong><span id="editorLanguage">HTML</span></div>
+          <div class="code-tools"><button id="toggleSearch" class="mini-button">Find / Replace</button><button id="formatCode" class="mini-button">Format</button><button id="checkCode" class="mini-button">Check</button></div>
+        </div>
+        <div id="searchPanel" class="search-panel" hidden><input id="findText" placeholder="Find text"><input id="replaceText" placeholder="Replace with"><button id="findNext" class="mini-button">Find next</button><button id="replaceOne" class="mini-button">Replace</button><button id="replaceAll" class="mini-button">Replace all</button><button id="closeSearch" class="mini-button">×</button></div>
+<div id="openFileTabs" class="open-file-tabs"></div>
+        <div id="aceEditor" aria-label="Source code editor"></div>
+        <textarea id="codeEditor" spellcheck="false" autocomplete="off" aria-label="Game source code"></textarea>
+        <div class="editor-footer"><span id="fileStatus">Editor ready</span><span id="cursorStatus">Ln 1, Col 1</span><span>Local source · no GitHub key</span></div>
+        <div id="diagnostics" class="diagnostics"><span>No issues checked yet.</span></div>
+      </section>
+      <section id="work-scene" class="work-view">
+        <div class="sub-toolbar"><div><strong>2D Scene Editor</strong><span>Drag objects on the stage. Select an item to edit its properties.</span></div><div class="tool-group"><label class="scene-choice">Scene <select id="sceneSelect"></select></label><button id="addScene" class="mini-button">＋ Scene</button><button id="deleteScene" class="mini-button">Delete scene</button><button class="mini-button" data-add-object="rect">＋ Rectangle</button><button class="mini-button" data-add-object="circle">＋ Circle</button><button class="mini-button" data-add-object="text">＋ Text</button><button class="mini-button" data-add-object="sprite">＋ Sprite</button><button id="sceneGrid" class="mini-button active">Grid</button><button id="sceneRun" class="mini-button">Preview scene</button></div></div>
+        <div class="scene-stage-wrap"><canvas id="sceneCanvas" width="960" height="540"></canvas></div>
+        <div class="scene-foot"><span id="sceneSelection">No object selected</span><span>Scene: scenes/main.scene.json · 16:9 canvas</span></div>
+      </section>
+      <section id="work-animation" class="work-view">
+        <div class="sub-toolbar"><div><strong>Sprite Animation Editor</strong><span>Choose a spritesheet, define frame size, then build an animation timeline.</span></div><div class="tool-group"><button id="playAnimation" class="mini-button">▶ Play</button><button id="addAnimFrame" class="mini-button">＋ Frame</button><button id="removeAnimFrame" class="mini-button">Remove frame</button><button id="saveAnimation" class="mini-button">Save animation</button></div></div>
+        <div class="animation-settings"><label>Spritesheet <select id="sheetSelect"><option value="">Choose an image asset…</option></select></label><label>Frame width <input id="frameWidth" type="number" min="1" value="64"></label><label>Frame height <input id="frameHeight" type="number" min="1" value="64"></label><label>Frame time (ms) <input id="frameDuration" type="number" min="10" value="120"></label><label>Animation name <input id="animationName" value="idle"></label></div>
+        <div class="animation-preview-grid"><div class="animation-preview"><span>FRAME PREVIEW</span><canvas id="animCanvas" width="320" height="240"></canvas><strong id="animFrameLabel">Frame 1</strong></div><div class="animation-info"><div id="animMeta">No spritesheet selected.</div><p>Frames are stored as an editable JSON animation definition in your project. Add more frames, change timing, and preview the loop.</p></div></div>
+        <div class="timeline-heading"><strong>ANIMATION TIMELINE</strong><span id="timelineCount">0 frames</span></div><div id="animationTimeline" class="animation-timeline"></div>
+      </section>
+      <section id="work-three" class="work-view">
+        <div class="sub-toolbar"><div><strong>3D Workspace</strong><span>Prototype 3D scenes with Three.js. Drag to orbit, scroll to zoom.</span></div><div class="tool-group"><button id="addCube" class="mini-button">＋ Cube</button><button id="addSphere" class="mini-button">＋ Sphere</button><button id="add3DLight" class="mini-button">＋ Light</button><button id="loadModel3D" class="mini-button">＋ Load GLB</button><button id="toggle3DAnimation" class="mini-button">Ⅱ Model animation</button><button id="reset3D" class="mini-button">Reset view</button></div></div>
+        <div id="threeViewport" class="three-viewport"><div id="threeFallback" class="three-fallback">Loading 3D workspace…</div></div>
+        <div class="scene-foot"><span id="threeStatus">3D preview initializes when this tab is opened.</span><span>Three.js prototype workspace · export your game code separately</span></div>
+      </section>
+      <section id="work-test" class="work-view">
+        <div class="test-toolbar"><div><strong>Game Test Bench</strong><span id="previewStatus">Run your project to test it.</span></div><div class="tool-group"><label class="select-label">Viewport <select id="viewportSize"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Mobile</option></select></label><button id="refreshPreview" class="mini-button">Refresh</button><button id="openPreview" class="mini-button">New tab</button><button id="clearConsole" class="mini-button">Clear console</button></div></div>
+        <div class="preview-frame-wrap"><iframe id="preview" title="Game preview" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-downloads"></iframe></div>
+        <div class="console-heading"><strong>CONSOLE & RUNTIME LOG</strong><span id="gamepadStatus">Checking controllers…</span></div><div id="consoleOutput" class="console-output"><div class="console-empty">Run the project to see console messages, JavaScript errors, and runtime FPS.</div></div>
+      </section>
+    </section>
+    <aside class="inspector">
+      <div class="inspector-heading"><strong>INSPECTOR</strong><span id="inspectorType">PROJECT</span></div>
+      <div id="inspectorContent" class="inspector-content"><div class="empty-note">Choose a scene object or 3D item to inspect its properties.</div></div>
+      <div class="inspector-bottom"><span>PROJECT SETTINGS</span><label>Canvas width <input id="projectWidth" type="number" min="160" max="4096" value="960"></label><label>Canvas height <input id="projectHeight" type="number" min="120" max="4096" value="540"></label><label>Scene background <input id="sceneBackground" type="color" value="#11131d"></label><button id="applyCanvasSize" class="mini-button">Apply canvas size</button></div>
+    </aside>
+  </section>
+  <section class="publish-panel">
+    <div class="publish-intro"><div class="eyebrow">SHARE YOUR GAME</div><h2>Publish options</h2><p>Keep working locally, host your exported game, or request a Featured listing. CrazE does not need your GitHub password or token.</p></div>
+    <div class="publish-grid">
+      <article class="publish-card"><h3>Use a hosted game</h3><p>Paste a GitHub repository, GitHub Pages URL, or public HTML game link. It will be added to your local Arcade list.</p><label>Game URL<input id="publishUrl" type="url" placeholder="https://username.github.io/my-game/"></label><label>Short description<input id="publishDescription" type="text" placeholder="What is your game about?"></label><div class="button-row"><button id="addLinkGame" class="button secondary">Add to My Arcade</button><button id="submitFeatured" class="button primary">Submit for Featured</button></div><p class="small-note" id="publishStatus">Hosted links can open in a new tab when their site blocks embedding.</p></article>
+      <article class="publish-card"><h3>Export and share files</h3><p>Download a complete project ZIP or .craze.json package, or a single HTML build. Host it on GitHub Pages or another static host to make it public.</p><div class="package-actions"><button id="saveToArcade" class="button secondary">Save project to My Arcade</button><button id="copyPublishGuide" class="button secondary">Copy publish guide</button></div><p class="small-note">A browser page cannot upload files into a public website by itself. A hosting provider is still needed for public publishing.</p></article>
+    </div>
+  </section>
+  <footer class="studio-footer"><span>CrazE Studio · Code, 2D scenes, animation, assets, and 3D prototypes</span><a href="../">Back to Launcher</a></footer>
+</main>
+</body>
+</html>
