@@ -47,6 +47,6 @@ A browser game can be embedded only if it has a public browser URL and allows if
 - Open **Manage games** in the launcher sidebar or visit `/games/`.
 - `games/config.json` is the global configuration for each repository: visibility, game category, play URL, iframe embedding, thumbnail, GitHub checks, README and stats visibility, update badges, timer tracking, featured status, and tags.
 - The management page saves changes in the current browser immediately and can export a replacement `config.json` for committing to this repository. This static GitHub Pages site does not store edits on GitHub automatically or expose a write token.
-- Root-level `thumbnail.png` is the recommended cover convention. The launcher reads it from the repository's default branch when configured.
+- Root-level `thumbnail.png` is scanned automatically in each repository's default branch. If it is missing or invalid, the launcher falls back to GitHub's generated repository preview.
 - Playtime is tracked locally in the browser. Embedded sessions stop when the player closes; external launches can be stopped with the timer control.
 - Update badges appear when a repository's GitHub `updated_at` value changes after the launcher's first sync. They are local to that browser and clear when the repository details are opened.

@@ -135,7 +135,10 @@
     const updated = repo.updated_at || "";
     const cacheKey = updated ? Math.floor(new Date(updated).getTime() / 1000) : "1";
     const baseImageUrl = "https://opengraph.githubassets.com/" + cacheKey + "/" + OWNER + "/" + encodeURIComponent(repo.name);
-    const thumbnail = safeImageUrl(config.thumbnail);
+    const defaultBranch = repo.default_branch || "main";
+    const automaticThumbnail = "https://raw.githubusercontent.com/" + OWNER + "/" + encodeURIComponent(repo.name) + "/" +
+      defaultBranch.split("/").map(encodeURIComponent).join("/") + "/thumbnail.png";
+    const thumbnail = safeImageUrl(config.thumbnail) || automaticThumbnail;
     const update = updateState[id] || {};
     return {
       id, name:repo.name, title, type:category, config,
@@ -150,7 +153,7 @@
       repoUrl:repo.html_url || "https://github.com/" + OWNER + "/" + repo.name,
       playUrl:playUrl || null, embed,
       baseImageUrl, imageUrl:safeImageUrl(customCovers[id]) || thumbnail || baseImageUrl,
-      updatedAt:updated, createdAt:repo.created_at || "", defaultBranch:repo.default_branch || "main",
+      updatedAt:updated, createdAt:repo.created_at || "", defaultBranch,
       stars:Number(repo.stargazers_count) || 0, forks:Number(repo.forks_count) || 0,
       language:repo.language || "Not specified",
       tags:[repo.language, category === "tool" ? "Backend" : category === "game" ? "Game" : "Project"].concat(Array.isArray(config.tags) ? config.tags : []).filter(Boolean)
@@ -189,7 +192,7 @@
     const favorite = favorites.has(repo.id), isPinned = pinned.has(repo.id);
     const action = repo.playUrl ? (repo.embed ? "Play now" : "Open website") : "View repository";
     const actionIcon = repo.playUrl ? (repo.embed ? "▶" : "↗") : "⌘";
-    const image = '<img class="repo-cover-image" src="' + escapeHTML(repo.imageUrl) + '" alt="" loading="lazy">';
+    const image = '<img class="repo-cover-image" src="' + escapeHTML(repo.imageUrl) + '" data-fallback="' + escapeHTML(repo.baseImageUrl) + '" alt="" loading="lazy">';
     const categoryLabel = repo.type === "tool" ? "BACKEND / TOOL" : repo.type.toUpperCase();
     const badge = repo.isNewUpdate && repo.showUpdates ? "NEW UPDATE" : (repo.playUrl ? (repo.embed ? "PLAYABLE" : "WEBSITE") : (repo.type === "tool" ? "SUPPORTING TOOL" : "GITHUB REPO"));
     return '<article class="game-card" data-repo-id="' + escapeHTML(repo.id) + '">' +
@@ -211,7 +214,11 @@
     target.querySelectorAll("[data-pin]").forEach(button => button.addEventListener("click", event => {
       event.stopPropagation(); toggleSet(pinned, button.dataset.pin, STORAGE.pinned); render();
     }));
-    target.querySelectorAll(".repo-cover-image").forEach(image => image.addEventListener("error", () => image.remove(), { once:true }));
+    target.querySelectorAll(".repo-cover-image").forEach(image => image.addEventListener("error", () => {
+      const fallback = image.dataset.fallback || "";
+      if (fallback && image.src !== fallback) image.src = fallback;
+      else image.remove();
+    }, { once:true }));
   }
   function renderGrid(target, items) {
     target.innerHTML = items.map(cardMarkup).join("");
