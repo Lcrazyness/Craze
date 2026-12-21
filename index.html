@@ -7,10 +7,12 @@
   <meta name="description" content="CrazE Launcher — all of CrazE's games and repositories in one place.">
   <title>CrazE Launcher</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/player.css">
   <link rel="stylesheet" href="assets/css/library.css">
   <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/pwa.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -29,6 +31,9 @@
         <button class="nav-item" data-view="pinned"><span class="nav-icon">⌖</span><span>Pinned</span></button>
         <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span><span>Recently played</span></button>
         <button class="nav-item" data-view="updates"><span class="nav-icon">↻</span><span>Updates</span></button>
+        <a class="nav-item" href="arcade/"><span class="nav-icon">🎮</span><span>Arcade</span></a>
+        <a class="nav-item" href="studio/"><span class="nav-icon">✎</span><span>Studio</span></a>
+        <a class="nav-item" href="profile/"><span class="nav-icon">◷</span><span>My stats</span></a>
         <a class="nav-item games-manager-link" href="games/"><span class="nav-icon">⚙</span><span>Manage games</span></a>
       </nav>
       <div class="sidebar-bottom">
@@ -57,7 +62,7 @@
             <div class="eyebrow"><span class="eyebrow-pulse"></span> YOUR PROJECTS, ALL IN ONE PLACE</div>
             <p class="hero-kicker">WELCOME TO</p><h1>CrazE <span>Launcher</span></h1>
             <p class="hero-description">Every repository. Every game. One place to find what you're building.</p>
-            <div class="hero-actions"><button class="primary-button" id="heroBrowse"><span>▦</span> Browse library</button><a class="secondary-button" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer">View GitHub <span>↗</span></a></div>
+            <div class="hero-actions"><button class="primary-button" id="heroBrowse"><span>▦</span> Browse library</button><a class="secondary-button" href="arcade/">Open Arcade <span>↗</span></a><a class="secondary-button" href="studio/">Create a game</a></div>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emblem">C<span>R</span></div><div class="hero-spark spark-one"></div><div class="hero-spark spark-two"></div></div>
           <div class="hero-footer"><span>POWERED BY YOUR GITHUB PROFILE</span><span>PUBLIC REPOSITORIES · LIVE SYNC</span></div>

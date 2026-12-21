@@ -1,0 +1,19 @@
+{
+  "name": "CrazE Launcher",
+  "short_name": "CrazE",
+  "description": "Discover, play, and create browser games with CrazE.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

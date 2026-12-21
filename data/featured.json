@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-20",
+  "games": [
+    {
+      "id": "06-tiles",
+      "name": "06-Tiles",
+      "developer": "Lcrazyness",
+      "description": "A rhythm game inspired by Magic Tiles, with keyboard-based play.",
+      "category": "Rhythm",
+      "tags": [
+        "Rhythm",
+        "Arcade",
+        "Keyboard"
+      ],
+      "url": "https://lcrazyness.github.io/06-Tiles/",
+      "embed": true,
+      "reviewed": true,
+      "thumbnail": "https://opengraph.githubassets.com/1/Lcrazyness/06-Tiles",
+      "repoUrl": "https://github.com/Lcrazyness/06-Tiles"
+    },
+    {
+      "id": "battlecats",
+      "name": "Battle Cats",
+      "developer": "Lcrazyness",
+      "description": "A browser remake project inspired by The Battle Cats.",
+      "category": "Strategy",
+      "tags": [
+        "Strategy",
+        "Tower Defense"
+      ],
+      "url": "https://lcrazyness.github.io/BattleCats/",
+      "embed": true,
+      "reviewed": true,
+      "thumbnail": "https://opengraph.githubassets.com/1/Lcrazyness/BattleCats",
+      "repoUrl": "https://github.com/Lcrazyness/BattleCats"
+    },
+    {
+      "id": "webdash",
+      "name": "WebDash",
+      "developer": "Web-Dashers",
+      "description": "A browser-based platforming and rhythm experience.",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Rhythm",
+        "Web"
+      ],
+      "url": "https://web-dashers.github.io/",
+      "embed": false,
+      "reviewed": true,
+      "thumbnail": "https://opengraph.githubassets.com/1/Web-Dashers/WebDash",
+      "repoUrl": "https://github.com/Lcrazyness/WebDash"
+    }
+  ]
+}

@@ -31,6 +31,16 @@ The launcher uses GitHub's generated repository preview image by default. Set a 
 
 A browser game can be embedded only if it has a public browser URL and allows iframe embedding. Websites that block iframes open in a separate tab. Native Windows executable files cannot run directly inside a browser.
 
+## CrazE Studio and game publishing
+
+- Visit `/studio/` to create a browser game with the HTML/CSS/JavaScript editor, sandboxed preview, folder import, `.craze.json` import/export, and single-file HTML export.
+- A CrazE package is a JSON document with `format: "craze-game"`, `entry`, and a `files` object. A JSON file that contains ordinary data is not automatically an executable game; it must be part of a game package or be loaded by the game's code.
+- Visit `/arcade/` for the public Featured catalog and your personal Arcade. Add a GitHub repository, GitHub Pages address, hosted HTML game, or public CrazE JSON package.
+- **Add to My Arcade** saves to the current browser. **Submit for Featured** opens a prefilled GitHub issue for review. No GitHub token or secret is requested by CrazE; a submitted game is not automatically approved or published.
+- A local file or folder remains on the current device until you host it at a public URL. CrazE cannot upload a visitor's computer files to a public host from GitHub Pages alone.
+- Visit `/profile/` for local achievements, collections, personal playtime leaderboard, gamepad detection, keyboard preferences, and CrazE save backups.
+- The PWA service worker caches the CrazE interface for offline access. Hosted external games still need their own network availability.
+
 ## Files
 
 - index.html — launcher page and dialogs.
@@ -39,6 +49,11 @@ A browser game can be embedded only if it has a public browser URL and allows if
 - assets/css/library.css — library features, responsive layouts, and themes.
 - assets/css/player.css — fullscreen player styling.
 - data/repositories.json — fallback repository list.
+- data/featured.json — curated public Arcade catalog.
+- studio/ — browser game editor, importer, preview, and package exporter.
+- arcade/ — public Featured shelf, personal Arcade, and game details/player.
+- profile/ — local player stats, achievements, collections, controls, and save manager.
+- sw.js and manifest.webmanifest — offline shell and installable web-app settings.
 - .github/workflows/pages.yml — GitHub Pages deployment.
 
 
