@@ -105,6 +105,7 @@
     return repo.type === "tool" ? "Supporting tool" : "GitHub only";
   }
   function safeImageUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
     try {
       const url = new URL(value, window.location.href);
       return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
