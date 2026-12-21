@@ -9,33 +9,31 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/player.css">
+  <link rel="stylesheet" href="assets/css/library.css">
   <script defer src="assets/js/app.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#" aria-label="CrazE Launcher home" data-view="discover">
-        <span class="brand-mark">C</span>
-        <span class="brand-name">CrazE<span>Launcher</span></span>
+        <span class="brand-mark">C</span><span class="brand-name">CrazE<span>Launcher</span></span>
       </a>
-      <div class="sidebar-label">YOUR GITHUB</div>
+      <div class="sidebar-label">YOUR LIBRARY</div>
       <nav class="side-nav">
         <button class="nav-item active" data-view="discover"><span class="nav-icon">⌂</span><span>Discover</span></button>
         <button class="nav-item" data-view="repositories"><span class="nav-icon">▦</span><span>All repositories</span></button>
         <button class="nav-item" data-view="games"><span class="nav-icon">◈</span><span>Games</span></button>
         <button class="nav-item" data-view="projects"><span class="nav-icon">▣</span><span>Projects</span></button>
         <button class="nav-item" data-view="tools"><span class="nav-icon">⌘</span><span>Backends & tools</span></button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">★</span><span>Favorites</span></button>
+        <button class="nav-item" data-view="pinned"><span class="nav-icon">⌖</span><span>Pinned</span></button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span><span>Recently played</span></button>
+        <button class="nav-item" data-view="updates"><span class="nav-icon">↻</span><span>Updates</span></button>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-divider"></div>
-        <div class="profile-chip">
-          <div class="avatar">C</div>
-          <div class="profile-copy"><strong>CrazE</strong><span>GitHub collection</span></div>
-          <span class="profile-dot"></span>
-        </div>
-        <a class="github-link" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer">
-          <span class="github-mark">⌘</span> GitHub profile <span class="external-mark">↗</span>
-        </a>
+        <div class="profile-chip"><div class="avatar">C</div><div class="profile-copy"><strong>CrazE</strong><span>GitHub collection</span></div><span class="profile-dot"></span></div>
+        <a class="github-link" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer"><span class="github-mark">⌘</span> GitHub profile <span class="external-mark">↗</span></a>
       </div>
     </aside>
 
@@ -43,12 +41,9 @@
       <header class="topbar">
         <div class="breadcrumb"><span>CrazE</span><span class="crumb-slash">/</span><strong id="currentSection">Discover</strong></div>
         <div class="topbar-actions">
-          <label class="search-box">
-            <span class="search-icon">⌕</span>
-            <input id="searchInput" type="search" placeholder="Search repositories" autocomplete="off">
-            <kbd>/</kbd>
-          </label>
+          <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search your library" autocomplete="off"><kbd>/</kbd></label>
           <button class="icon-button refresh-button" id="refreshRepos" type="button" aria-label="Refresh repositories" title="Refresh from GitHub">↻</button>
+          <button class="icon-button" id="openSettings" type="button" aria-label="Launcher settings" title="Settings">⚙</button>
           <a class="icon-button" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" title="GitHub profile">↗</a>
         </div>
       </header>
@@ -58,88 +53,66 @@
           <div class="hero-grid"></div>
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-pulse"></span> YOUR PROJECTS, ALL IN ONE PLACE</div>
-            <p class="hero-kicker">WELCOME TO</p>
-            <h1>CrazE <span>Launcher</span></h1>
+            <p class="hero-kicker">WELCOME TO</p><h1>CrazE <span>Launcher</span></h1>
             <p class="hero-description">Every repository. Every game. One place to find what you're building.</p>
-            <div class="hero-actions">
-              <button class="primary-button" id="heroBrowse"><span>▦</span> Browse repositories</button>
-              <a class="secondary-button" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer">View GitHub <span>↗</span></a>
-            </div>
+            <div class="hero-actions"><button class="primary-button" id="heroBrowse"><span>▦</span> Browse library</button><a class="secondary-button" href="https://github.com/Lcrazyness" target="_blank" rel="noopener noreferrer">View GitHub <span>↗</span></a></div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="hero-emblem">C<span>R</span></div>
-            <div class="hero-spark spark-one"></div><div class="hero-spark spark-two"></div>
-          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emblem">C<span>R</span></div><div class="hero-spark spark-one"></div><div class="hero-spark spark-two"></div></div>
           <div class="hero-footer"><span>POWERED BY YOUR GITHUB PROFILE</span><span>PUBLIC REPOSITORIES · LIVE SYNC</span></div>
         </section>
 
-        <section class="section-heading">
-          <div>
-            <div class="eyebrow muted-eyebrow" id="sectionEyebrow">SYNCED FROM GITHUB</div>
-            <h2 id="sectionTitle">Your repositories</h2>
-            <p class="section-subtitle" id="sectionSubtitle">All your public projects, automatically collected.</p>
-          </div>
-          <div class="collection-count"><strong id="visibleCount">--</strong><span>REPOSITORIES</span></div>
+        <section class="featured-section" id="featuredSection">
+          <div class="shelf-heading"><div><div class="eyebrow muted-eyebrow">PICK OF THE LIBRARY</div><h2>Featured project</h2></div><span class="shelf-caption">A quick way back into your work</span></div>
+          <div class="featured-banner" id="featuredBanner"><div class="featured-art" id="featuredArt"></div><div class="featured-copy">
+            <div class="featured-kicker" id="featuredKicker">FEATURED</div><h2 id="featuredTitle">Loading your projects…</h2><p id="featuredDescription">Your featured repository will appear here.</p>
+            <div class="featured-actions"><button class="primary-button" id="featuredLaunch" type="button">Open project</button><button class="secondary-button" id="featuredDetails" type="button">View details</button></div>
+          </div></div>
         </section>
 
+        <section class="shelf hidden" id="pinnedShelf"><div class="shelf-heading"><div><div class="eyebrow muted-eyebrow">YOUR SHORTLIST</div><h2>Pinned repositories</h2></div><button class="shelf-link" data-view-link="pinned">See all ↗</button></div><div class="game-grid shelf-grid" id="pinnedGrid"></div></section>
+        <section class="shelf hidden" id="recentShelf"><div class="shelf-heading"><div><div class="eyebrow muted-eyebrow">JUMP BACK IN</div><h2>Recently played</h2></div><button class="shelf-link" data-view-link="recent">See all ↗</button></div><div class="game-grid shelf-grid" id="recentGrid"></div></section>
+        <section class="shelf" id="updatesShelf"><div class="shelf-heading"><div><div class="eyebrow muted-eyebrow">FROM GITHUB</div><h2>Recently updated</h2></div><button class="shelf-link" data-view-link="updates">See all ↗</button></div><div class="updates-list" id="updatesList"></div></section>
+
+        <section class="section-heading"><div><div class="eyebrow muted-eyebrow" id="sectionEyebrow">SYNCED FROM GITHUB</div><h2 id="sectionTitle">Your repositories</h2><p class="section-subtitle" id="sectionSubtitle">All your public projects, automatically collected.</p></div><div class="collection-count"><strong id="visibleCount">--</strong><span>REPOSITORIES</span></div></section>
         <div class="filter-row">
-          <div class="filter-tabs" role="group" aria-label="Filter repositories">
-            <button class="filter-tab active" data-filter="all">All</button>
-            <button class="filter-tab" data-filter="game">Games</button>
-            <button class="filter-tab" data-filter="project">Projects</button>
-            <button class="filter-tab" data-filter="tool">Backends & tools</button>
-          </div>
-          <div class="sort-label"><span class="status-dot"></span><span id="syncStatus">Connecting to GitHub</span></div>
+          <div class="filter-tabs" role="group" aria-label="Filter repositories"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="game">Games</button><button class="filter-tab" data-filter="project">Projects</button><button class="filter-tab" data-filter="tool">Backends & tools</button></div>
+          <div class="filter-tools"><label class="sort-control"><span>Sort</span><select id="sortSelect" aria-label="Sort repositories"><option value="updated">Recently updated</option><option value="name">Name A–Z</option><option value="created">Newest added</option><option value="stars">Most stars</option></select></label><div class="sort-label"><span class="status-dot"></span><span id="syncStatus">Connecting to GitHub</span></div></div>
         </div>
-
-        <section id="gameGrid" class="game-grid" aria-live="polite">
-          <div class="loading-card"><span class="loading-spinner"></span><span>Loading your repositories…</span></div>
-        </section>
-        <section id="emptyState" class="empty-state hidden">
-          <div class="empty-icon">⌕</div><h3>Nothing found</h3>
-          <p>Try another search or choose a different category.</p>
-          <button class="text-button" id="clearSearch">Clear search</button>
-        </section>
-        <footer class="site-footer">
-          <div><span class="footer-brand">CrazE Launcher</span><span class="footer-separator">·</span><span>Every repository in one place.</span></div>
-          <span class="footer-version">LIVE GITHUB SYNC <span>•</span> NO SERVER REQUIRED</span>
-        </footer>
+        <section id="gameGrid" class="game-grid" aria-live="polite"><div class="loading-card"><span class="loading-spinner"></span><span>Loading your repositories…</span></div></section>
+        <section id="emptyState" class="empty-state hidden"><div class="empty-icon">⌕</div><h3 id="emptyTitle">Nothing found</h3><p id="emptyDescription">Try another search or choose a different category.</p><button class="text-button" id="clearSearch">Clear search</button></section>
+        <footer class="site-footer"><div><span class="footer-brand">CrazE Launcher</span><span class="footer-separator">·</span><span>Every repository in one place.</span></div><span class="footer-version">LIVE GITHUB SYNC <span>•</span> NO SERVER REQUIRED</span></footer>
       </div>
     </main>
   </div>
 
   <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="details-modal">
-      <button class="modal-close" id="closeDetails" aria-label="Close details">×</button>
-      <div class="modal-cover" id="modalCover">
-        <span class="cover-kicker">CRAZE REPOSITORY</span><div class="modal-cover-title" id="modalCoverTitle"></div>
-      </div>
-      <div class="modal-content">
-        <div class="modal-meta"><span id="modalType" class="type-pill"></span><span id="modalStatus" class="status-pill"></span></div>
-        <h2 id="modalTitle"></h2><p id="modalDescription"></p>
-        <div class="modal-tags" id="modalTags"></div>
-        <div class="modal-actions">
-          <button class="primary-button" id="modalPlay">Open project</button>
-          <a class="secondary-button" id="modalRepo" href="#" target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a>
-        </div>
+    <div class="details-modal"><button class="modal-close" id="closeDetails" aria-label="Close details">×</button>
+      <div class="modal-cover" id="modalCover"><span class="cover-kicker">CRAZE REPOSITORY</span><div class="modal-cover-title" id="modalCoverTitle"></div></div>
+      <div class="modal-content"><div class="modal-meta"><span id="modalType" class="type-pill"></span><span id="modalStatus" class="status-pill"></span></div>
+        <h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-facts" id="modalFacts"></div><div class="modal-tags" id="modalTags"></div>
+        <div class="modal-actions"><button class="primary-button" id="modalPlay">Open project</button><a class="secondary-button" id="modalRepo" href="#" target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a></div>
+        <div class="modal-management"><button class="manage-button" id="modalFavorite" type="button">☆ Add favorite</button><button class="manage-button" id="modalPin" type="button">⌖ Pin</button><button class="manage-button" id="modalCoverEdit" type="button">▧ Custom cover</button><button class="manage-button danger-button" id="modalHide" type="button">Hide from library</button></div>
         <p class="modal-note" id="modalNote"></p>
+        <section class="readme-panel"><div class="readme-heading"><div><strong>Repository README</strong><span id="readmeStatus">Loads from GitHub when opened</span></div><button class="manage-button" id="toggleReadme" type="button">Show README</button></div><div class="readme-content hidden" id="readmeContent"><pre id="readmeText"></pre></div></section>
       </div>
     </div>
   </div>
 
+  <div class="modal-backdrop settings-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-modal"><button class="modal-close" id="closeSettings" aria-label="Close settings">×</button>
+      <div class="settings-header"><div class="eyebrow muted-eyebrow">MAKE IT YOURS</div><h2 id="settingsTitle">Launcher settings</h2><p>These preferences are saved in this browser.</p></div>
+      <section class="settings-group"><h3>Appearance</h3>
+        <div class="setting-row"><div><strong>Theme</strong><span>Choose the launcher's color style.</span></div><div class="theme-options"><button data-theme-option="dark" class="theme-option active">Dark</button><button data-theme-option="midnight" class="theme-option">Midnight</button><button data-theme-option="light" class="theme-option">Light</button></div></div>
+        <div class="setting-row"><div><strong>Compact cards</strong><span>Fit more repositories on the screen.</span></div><label class="switch"><input type="checkbox" id="compactMode"><span></span></label></div>
+      </section>
+      <section class="settings-group"><h3>Hidden repositories <span id="hiddenCount">0</span></h3><p class="settings-help">Hidden items stay on GitHub. Restore them here at any time.</p><div class="hidden-repo-list" id="hiddenRepos"><span class="settings-empty">No hidden repositories.</span></div></section>
+      <div class="settings-footer"><span>Favorites, pins, covers, and history are stored locally.</span><button class="secondary-button" id="closeSettingsBottom" type="button">Done</button></div>
+    </div>
+  </div>
+
   <div class="player-backdrop hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="Game player">
-    <div class="player-window" id="playerWindow">
-      <div class="player-toolbar">
-        <button class="back-button" id="closePlayer"><span>←</span> Back to library</button>
-        <strong id="playerTitle">Now playing</strong>
-        <div class="player-tools">
-          <button class="fullscreen-button" id="fullscreenGame" type="button" title="Fullscreen game" aria-label="Fullscreen game">⛶ Fullscreen</button>
-          <a id="openInNewTab" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
-        </div>
-      </div>
-      <iframe id="gameFrame" title="Embedded game" src="about:blank" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
-      <div class="player-footnote">Press Esc to leave fullscreen. Having trouble loading? Open the game in a new tab.</div>
+    <div class="player-window" id="playerWindow"><div class="player-toolbar"><button class="back-button" id="closePlayer"><span>←</span> Back to library</button><strong id="playerTitle">Now playing</strong><div class="player-tools"><button class="fullscreen-button" id="fullscreenGame" type="button" title="Fullscreen game" aria-label="Fullscreen game">⛶ Fullscreen</button><a id="openInNewTab" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div></div>
+      <iframe id="gameFrame" title="Embedded game" src="about:blank" allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe><div class="player-footnote">Press Esc to leave fullscreen. Having trouble loading? Open the game in a new tab.</div>
     </div>
   </div>
 </body>

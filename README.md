@@ -1,33 +1,42 @@
 # CrazE Launcher
 
-A simple hub that automatically lists the public repositories owned by [Lcrazyness](https://github.com/Lcrazyness).
+A static game and project launcher that automatically collects the public repositories owned by [Lcrazyness](https://github.com/Lcrazyness).
 
 **Live site:** https://lcrazyness.github.io/Craze/
 
-## How it works
+## Features
 
-- The launcher gets the public repository list directly from GitHub's public API.
-- New public repositories appear automatically the next time the launcher syncs.
-- Search, Games, Projects, and Backends & Tools filters help organize the list.
-- Each card links to its GitHub repository. Known browser game/site URLs also get a Play or Open Website action.
-- The launcher uses a local fallback snapshot if GitHub's public API is temporarily rate-limited.
-- There is no separate server, database, token, Studio page, or manual catalog to maintain.
+- Automatically syncs public repositories from the GitHub API.
+- Search, category filters, and sorting by update date, name, creation date, or stars.
+- Favorites and pinned repositories.
+- Recently played history stored in this browser.
+- A featured project banner and recently updated list.
+- Repository details with metadata and an on-demand README preview.
+- Per-repository custom cover image URLs.
+- Theme choices: Dark, Midnight, and Light; plus a compact card layout.
+- Hide repositories from the launcher and restore them from Settings.
+- Browser game player with fullscreen support when a project allows embedding.
+- Saved fallback repository snapshot for GitHub API outages.
+- No separate server, database, token, or combined repository checkout is required.
 
-Only public repositories can be shown this way. Private repositories require authentication and should not be exposed to everyone on a public launcher.
+## Personal preferences
 
-## Add a thumbnail
+Favorites, pins, recently played history, hidden repositories, custom covers, theme, compact mode, and sort preference are stored in the visitor's browser using local storage. They do not modify GitHub repositories or sync across devices.
 
-Set a repository's **Social preview** in GitHub: open the repository, go to Settings, find Social preview, and upload an image. The launcher uses GitHub's generated repository preview image when one is available. If a repository has no preview, its card uses the launcher's gradient fallback.
+## Thumbnails
+
+The launcher uses GitHub's generated repository preview image by default. Set a custom image from a repository's details panel with the Custom cover control. Custom image URLs are stored locally in the current browser. For a preview that everyone can see, set the repository's Social preview in GitHub repository Settings.
 
 ## Browser games
 
-A browser game can be embedded only if it has a public browser URL and allows iframe embedding. Sites that block iframes open in a separate tab. Native Windows `.exe` files cannot run directly inside the browser.
+A browser game can be embedded only if it has a public browser URL and allows iframe embedding. Websites that block iframes open in a separate tab. Native Windows executable files cannot run directly inside a browser.
 
 ## Files
 
-- `index.html` — launcher page.
-- `assets/js/app.js` — live GitHub sync, filtering, repository cards, details, and game player.
-- `assets/css/styles.css` — launcher design.
-- `assets/css/player.css` — fullscreen player styling.
-- `data/repositories.json` — fallback repository list.
-- `.github/workflows/pages.yml` — GitHub Pages deployment.
+- index.html — launcher page and dialogs.
+- assets/js/app.js — GitHub sync, library state, details, README retrieval, settings, and game player.
+- assets/css/styles.css — original launcher design.
+- assets/css/library.css — library features, responsive layouts, and themes.
+- assets/css/player.css — fullscreen player styling.
+- data/repositories.json — fallback repository list.
+- .github/workflows/pages.yml — GitHub Pages deployment.
